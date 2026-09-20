@@ -4,7 +4,9 @@
 %=============================================================================
 \documentclass[preprint,12pt]{elsarticle}
 \usepackage{amsmath,amssymb}
-\usepackage{hyperref}
+% Do not load hyperref here: it redefines \Newlabel and then every
+% \author[...] mark falls back to 1, so AIRCA/ITI authors look UTEHY.
+\usepackage{url}
 \journal{Engineering Applications of Artificial Intelligence}
 
 \begin{document}
