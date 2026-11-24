@@ -859,8 +859,9 @@ def _run_backend_fold(
     if export_predictions:
         out_dir = Path("results/predictions") / dataset / f"fold_{fold}"
         out_dir.mkdir(parents=True, exist_ok=True)
-        predictions.to_parquet(out_dir / f"{model}.parquet", index=False)
-        logger.info(f"Exported {len(predictions)} predictions to {out_dir / f'{model}.parquet'}")
+        named = out_dir / f"{model}_{graph_construction}.parquet"
+        predictions.to_parquet(named, index=False)
+        logger.info("Exported %s predictions to %s", len(predictions), named)
     return result, predictions
 
 
@@ -1063,6 +1064,7 @@ def main() -> None:
                         experiment_seed=args.seed,
                         backend=backend,
                         full_df=df,
+                        export_predictions=model in export_models,
                     )
                     with open(cache_res_path, "w") as f:
                         json.dump(result, f, indent=4)
@@ -1103,6 +1105,7 @@ def main() -> None:
                     experiment_seed=args.seed,
                     backend=backend,
                     full_df=df,
+                    export_predictions=model in export_models,
                 )
                 with open(cache_res_path, "w") as f:
                     json.dump(result, f, indent=4)
@@ -1166,6 +1169,7 @@ def main() -> None:
                         experiment_seed=args.seed,
                         backend=backend,
                         full_df=df,
+                        export_predictions=model in export_models,
                     )
                     with open(cache_res_path, "w") as f:
                         json.dump(result, f, indent=4)
