@@ -1,0 +1,11 @@
+dataset,model,fold,split_seed,operator,p,ddr,n_edges_orig,n_edges_pert,num_c,auc,acc,nll,status
+assist2012,gkt,0,42,none,0.0,0.0,386,386,265,,,,dry_run
+assist2012,gkt,0,42,edge_drop,0.1,0.085492,386,353,265,,,,dry_run
+assist2012,gkt,0,42,edge_drop,0.2,0.220207,386,301,265,,,,dry_run
+assist2012,gkt,0,42,edge_drop,0.3,0.303109,386,269,265,,,,dry_run
+assist2012,gkt,0,42,node_drop,0.1,0.160622,386,324,265,,,,dry_run
+assist2012,gkt,0,42,node_drop,0.2,0.292746,386,273,265,,,,dry_run
+assist2012,gkt,0,42,node_drop,0.3,0.401554,386,231,265,,,,dry_run
+assist2012,gkt,0,42,prereq_preserve,0.1,0.07513,386,357,265,,,,dry_run
+assist2012,gkt,0,42,prereq_preserve,0.2,0.199482,386,309,265,,,,dry_run
+assist2012,gkt,0,42,prereq_preserve,0.3,0.264249,386,284,265,,,,dry_run

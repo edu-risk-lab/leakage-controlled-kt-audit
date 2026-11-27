@@ -1,0 +1,2 @@
+dataset,model,graph_construction,eval_split,n_folds,n_eval,status,note,auc,auc_ci_low,auc_ci_high,acc,acc_ci_low,acc_ci_high,nll,nll_ci_low,nll_ci_high,experiment_tag
+xes3g5m,simplekt,train_only,valid+test,3,5766014,pykt_checkpoint,pyKT `simplekt` trained on learner-split train users; metrics on valid+test sequence positions. GKT adjacency from P0 exported graphs.,0.8746235752459741,0.8743398649950334,0.8751387772636298,0.8578212034160844,0.8574082365340816,0.8584427394304116,0.3238896962867539,0.3230255586162091,0.3251049800563064,trio_matched_s42

@@ -1,0 +1,11 @@
+dataset,model,fold,split_seed,operator,p,ddr,n_edges_orig,n_edges_pert,num_c,auc,acc,nll,status
+xes3g5m,gkt,0,42,none,0.0,0.0,1162,1162,863,,,,dry_run
+xes3g5m,gkt,0,42,edge_drop,0.1,0.093804,1162,1053,863,,,,dry_run
+xes3g5m,gkt,0,42,edge_drop,0.2,0.214286,1162,913,863,,,,dry_run
+xes3g5m,gkt,0,42,edge_drop,0.3,0.301205,1162,812,863,,,,dry_run
+xes3g5m,gkt,0,42,node_drop,0.1,0.180723,1162,952,863,,,,dry_run
+xes3g5m,gkt,0,42,node_drop,0.2,0.416523,1162,678,863,,,,dry_run
+xes3g5m,gkt,0,42,node_drop,0.3,0.546472,1162,527,863,,,,dry_run
+xes3g5m,gkt,0,42,prereq_preserve,0.1,0.069707,1162,1081,863,,,,dry_run
+xes3g5m,gkt,0,42,prereq_preserve,0.2,0.169535,1162,965,863,,,,dry_run
+xes3g5m,gkt,0,42,prereq_preserve,0.3,0.23494,1162,889,863,,,,dry_run

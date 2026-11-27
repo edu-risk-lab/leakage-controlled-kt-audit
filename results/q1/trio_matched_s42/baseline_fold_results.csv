@@ -1,0 +1,4 @@
+dataset,fold,split_seed,model,graph_construction,eval_split,auc,acc,nll,n_eval,status,note,experiment_tag,split_base_seed
+xes3g5m,0,42,simplekt,train_only,valid+test,0.8743920834792589,0.8574082365340816,0.3251049800563064,1922840,pykt_checkpoint,pyKT `simplekt` trained on learner-split train users; metrics on valid+test sequence positions. GKT adjacency from P0 exported graphs.,trio_matched_s42,42
+xes3g5m,1,43,simplekt,train_only,valid+test,0.8743398649950334,0.8584427394304116,0.3230255586162091,1922941,pykt_checkpoint,pyKT `simplekt` trained on learner-split train users; metrics on valid+test sequence positions. GKT adjacency from P0 exported graphs.,trio_matched_s42,42
+xes3g5m,2,44,simplekt,train_only,valid+test,0.8751387772636299,0.8576126342837597,0.3235385501877464,1920233,pykt_checkpoint,pyKT `simplekt` trained on learner-split train users; metrics on valid+test sequence positions. GKT adjacency from P0 exported graphs.,trio_matched_s42,42
