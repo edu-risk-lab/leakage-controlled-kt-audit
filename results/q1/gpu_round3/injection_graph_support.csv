@@ -1,0 +1,4 @@
+arm,injection_rate,sample_seed,n_injected_rows,candidates,retained,test_supported_edges,test_transitions,counted_transitions,published_candidates,published_retained,published_test_edges
+inject00,0.0,42,0,1162,701,0,0,1593637,1162,701,0
+inject05,0.05,47,64096,1378,823,665,6335,1648081,1378,823,665
+inject20,0.2,62,256384,1417,850,843,45914,1696309,1417,850,843

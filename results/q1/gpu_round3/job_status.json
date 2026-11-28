@@ -1,0 +1,68 @@
+[
+  {
+    "analysis": "injection",
+    "model": "simplekt",
+    "graph": "inject00",
+    "exit_code": 0
+  },
+  {
+    "analysis": "injection",
+    "model": "gikt",
+    "graph": "inject00",
+    "exit_code": 0
+  },
+  {
+    "analysis": "injection",
+    "model": "gkt",
+    "graph": "inject00",
+    "exit_code": 3221226505
+  },
+  {
+    "analysis": "injection",
+    "model": "simplekt",
+    "graph": "inject05",
+    "exit_code": 0
+  },
+  {
+    "analysis": "injection",
+    "model": "gikt",
+    "graph": "inject05",
+    "exit_code": 0
+  },
+  {
+    "analysis": "injection",
+    "model": "gkt",
+    "graph": "inject05",
+    "exit_code": 0
+  },
+  {
+    "analysis": "injection",
+    "model": "simplekt",
+    "graph": "inject20",
+    "exit_code": 0
+  },
+  {
+    "analysis": "injection",
+    "model": "gikt",
+    "graph": "inject20",
+    "exit_code": 0
+  },
+  {
+    "analysis": "injection",
+    "model": "gkt",
+    "graph": "inject20",
+    "exit_code": 0
+  },
+  {
+    "analysis": "stratum",
+    "model": "gkt",
+    "graph": "train_only+full_log",
+    "exit_code": 0
+  },
+  {
+    "analysis": "stratum",
+    "model": "gikt",
+    "graph": "train_only+full_log",
+    "exit_code": 0
+  }
+]
