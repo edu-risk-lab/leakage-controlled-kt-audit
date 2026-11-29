@@ -15,7 +15,7 @@
     "analysis": "injection",
     "model": "gkt",
     "graph": "inject00",
-    "exit_code": 3221226505
+    "exit_code": 0
   },
   {
     "analysis": "injection",

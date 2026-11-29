@@ -1,0 +1,1 @@
+results/predictions/xes3g5m/fold_0/ no longer contains GKT or GIKT parquet files, so n_pos, n_neg, and n_discordant were not recomputed. Blank AUC cells in cold_start_stratum_ablation.csv stay blank: per_stratum_metrics returns NaN when the number of discordant label pairs is under 10.

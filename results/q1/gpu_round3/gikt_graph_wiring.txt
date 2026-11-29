@@ -1,0 +1,9 @@
+GIKT does not read the injection edge lists.
+
+dataframe_to_pykt_csvs (src/pykt_export.py) writes gikt_bipartite.csv from the train split only: it maps item_id and kc_id through the question and concept maps, drops rows with a missing map, and keeps unique (question, concept) pairs. It does not read e_pre_inject*.csv.
+
+run_pykt_fold (src/pykt_engine.py), when the model is gikt, loads edges from that gikt_bipartite.csv and passes them to GIKTPyTorch. It does not open e_pre_inject00.csv, e_pre_inject05.csv, or e_pre_inject20.csv. The prerequisite matrix built from those files is used only for GKT (edges_to_gkt_matrix on _protocol_edge_csvs).
+
+fit_seed in the pyKT path of baseline_runner is experiment_seed + fold * 97, plus 3 only when graph_construction is full_log. For this package the experiment seed is 42 and the fold is 0, so inject00, inject05, inject20, and train_only share fit_seed 42. full_log uses fit_seed 45.
+
+The GIKT test AUC 0.8777681921579212 is therefore the same on inject00, inject05, and inject20 because those three arms train on the same train-split bipartite graph and the same fit seed. It is a result of this code path, not a checkpoint reused across arms. The full_log arm, which adds 3 to the fit seed, is the one that differs (0.8778639098923995).
