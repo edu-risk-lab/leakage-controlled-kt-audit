@@ -1,0 +1,58 @@
+% Per-model training-only versus pooled comparisons at the default builder setting
+% (fold 0). Values copied from graph_ablation_full.tex of the 29/11/2026 build.
+
+\begin{table}[ht]
+\centering
+\caption{Training-only (to) versus pooled (fl) graphs at the default builder setting: Junyi Academy, fold~0. $\Delta$ is pooled minus training-only, computed before rounding, so it may differ from the difference of the rounded AUC and ACC columns; an entry shown as $0.000$ has magnitude below $0.0005$. GKT was not trained on this dataset. SKT and DyGKT are implementation checks and are not used for model ranking.}
+\label{tab:graph-ablation-junyi}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{} >{\RaggedRight\arraybackslash}X *{6}{>{\centering\arraybackslash}X} @{}}
+\toprule
+Model & \makecell{AUC\\to} & \makecell{AUC\\fl} & $\Delta$AUC & \makecell{ACC\\to} & \makecell{ACC\\fl} & $\Delta$ACC \\
+\midrule
+GIKT & 0.982 & 0.982 & 0.000 & 0.946 & 0.946 & 0.000 \\
+SKT & 0.979 & 0.976 & -0.003 & 0.938 & 0.931 & -0.008 \\
+DyGKT & 0.978 & 0.978 & 0.000 & 0.934 & 0.934 & 0.000 \\
+DGEKT & 0.981 & 0.981 & 0.000 & 0.943 & 0.943 & 0.000 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Training-only versus pooled graphs at the default builder setting: ASSISTments 2012, fold~0. Notation as in Table~\ref{tab:graph-ablation-junyi}.}
+\label{tab:graph-ablation-assist2012}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{} >{\RaggedRight\arraybackslash}X *{6}{>{\centering\arraybackslash}X} @{}}
+\toprule
+Model & \makecell{AUC\\to} & \makecell{AUC\\fl} & $\Delta$AUC & \makecell{ACC\\to} & \makecell{ACC\\fl} & $\Delta$ACC \\
+\midrule
+GKT & 0.961 & 0.961 & 0.000 & 0.907 & 0.907 & 0.000 \\
+GIKT & 0.967 & 0.968 & 0.000 & 0.915 & 0.915 & 0.000 \\
+SKT & 0.953 & 0.953 & 0.000 & 0.898 & 0.898 & 0.000 \\
+DyGKT & 0.952 & 0.952 & 0.000 & 0.899 & 0.899 & 0.000 \\
+DGEKT & 0.960 & 0.960 & 0.000 & 0.907 & 0.907 & 0.000 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Training-only versus pooled graphs at the default builder setting: XES3G5M, fold~0. Notation as in Table~\ref{tab:graph-ablation-junyi}. These runs used an earlier graph export than the GKT runs in the main text; the GKT difference here ($+0.002$) and in the main text ($+0.0006$ at seed 42) therefore come from different exports.}
+\label{tab:graph-ablation-xes3g5m}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{} >{\RaggedRight\arraybackslash}X *{6}{>{\centering\arraybackslash}X} @{}}
+\toprule
+Model & \makecell{AUC\\to} & \makecell{AUC\\fl} & $\Delta$AUC & \makecell{ACC\\to} & \makecell{ACC\\fl} & $\Delta$ACC \\
+\midrule
+GKT & 0.834 & 0.835 & 0.002 & 0.842 & 0.842 & 0.000 \\
+GIKT & 0.878 & 0.878 & 0.000 & 0.860 & 0.860 & 0.000 \\
+SKT & 0.625 & 0.624 & 0.000 & 0.800 & 0.800 & 0.000 \\
+DyGKT & 0.752 & 0.749 & -0.003 & 0.813 & 0.812 & -0.001 \\
+DGEKT & 0.841 & 0.841 & 0.000 & 0.844 & 0.844 & -0.001 \\
+\bottomrule
+\end{tabularx}
+\end{table}

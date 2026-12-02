@@ -1,0 +1,20 @@
+\begin{table}[ht]
+\centering
+\caption{Candidate census on XES3G5M. Counts precede cycle removal. $d_C$ counts candidates present only under pooled construction, for fold~0 and as a range over the three splits. \emph{Limit} is the filter that determines the candidate count.}
+\label{tab:census}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{} >{\RaggedRight\arraybackslash}p{0.2\linewidth}
+  *{7}{>{\centering\arraybackslash}X} @{}}
+\toprule
+Setting & $q$ & $k$ & $K$ & \makecell{Training-only\\candidates} & \makecell{$d_C$\\(fold 0)} & \makecell{$d_C$\\(3 splits)} & Limit \\
+\midrule
+Default & 0.95 & 5 & 5,000 & 1,162 & 103 & 96--106 & $k$ \\
+Smaller $K$ & 0.95 & 5 & 1,000 & 1,000 & 10 & 6--10 & $K$ \\
+Mid $q$ & 0.8 & 5 & 5,000 & 2,454 & 125 & 124--134 & $k$ \\
+Open $q$ & 0.5 & 5 & $\infty$ & 3,213 & 136 & 136--161 & $k$ \\
+$k=20$ & 0.5 & 20 & $\infty$ & 8,712 & 634 & 634--691 & $k$ \\
+No $k$ cap & 0.5 & $\infty$ & $\infty$ & 17,211 & 2,276 & 2,276--2,363 & $q$ \\
+\bottomrule
+\end{tabularx}
+\end{table}

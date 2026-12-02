@@ -1,0 +1,116 @@
+% Full per-dataset baseline tables (Supplementary Material).
+% Included from paper/supplementary.tex; not used in the main manuscript.
+
+\begin{table}[t]
+\centering
+\caption{Diagnostic baselines: Junyi Academy (training-only graphs). The runs describe the pipeline and are not compute-matched rankings. Neural rows summarize three learner reshuffles. For the main pyKT baseline runs, AUC, ACC, and NLL use test sequences after checkpoint selection by validation AUC. The BKT row is scored on validation and test rows together (\texttt{n\_folds} as exported per dataset).}
+\label{tab:baseline-junyi}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{} >{\RaggedRight\arraybackslash}p{0.24\linewidth} *{3}{>{\centering\arraybackslash}X} @{}}
+\toprule
+Model & AUC & ACC & NLL \\
+\midrule
+AKT & 0.984 & 0.951 & 0.121 \\
+BKT & 0.780 & 0.846 & 0.379 \\
+DGEKT & 0.981 & 0.943 & 0.137 \\
+DKT & 0.984 & 0.951 & 0.120 \\
+DyGKT & 0.978 & 0.934 & 0.151 \\
+GIKT & 0.982 & 0.946 & 0.133 \\
+\textit{simpleKT} & 0.984 & 0.951 & 0.121 \\
+SKT & 0.979 & 0.938 & 0.139 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Diagnostic baselines: ASSISTments 2012 (three learner reshuffles (\texttt{n\_folds}=3); train-only graphs).}
+\label{tab:baseline-assist2012}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{} >{\RaggedRight\arraybackslash}p{0.24\linewidth} *{3}{>{\centering\arraybackslash}X} @{}}
+\toprule
+Model & AUC & ACC & NLL \\
+\midrule
+AKT & 0.968 & 0.916 & 0.175 \\
+BKT & 0.669 & 0.713 & 0.574 \\
+DGEKT & 0.960 & 0.907 & 0.186 \\
+DKT & 0.963 & 0.910 & 0.182 \\
+DyGKT & 0.952 & 0.899 & 0.200 \\
+GIKT & 0.967 & 0.915 & 0.175 \\
+GKT & 0.961 & 0.907 & 0.185 \\
+\textit{simpleKT} & 0.968 & 0.916 & 0.173 \\
+SKT & 0.953 & 0.898 & 0.198 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Diagnostic baselines: XES3G5M (three learner reshuffles (\texttt{n\_folds}=3); train-only graphs).}
+\label{tab:baseline-xes3g5m}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{} >{\RaggedRight\arraybackslash}p{0.24\linewidth} *{3}{>{\centering\arraybackslash}X} @{}}
+\toprule
+Model & AUC & ACC & NLL \\
+\midrule
+AKT & 0.875 & 0.858 & 0.324 \\
+BKT & 0.636 & 0.793 & 0.490 \\
+DGEKT & 0.841 & 0.844 & 0.358 \\
+DKT & 0.858 & 0.851 & 0.342 \\
+DyGKT & 0.752 & 0.813 & 0.431 \\
+GIKT & 0.878 & 0.860 & 0.321 \\
+GKT & 0.834 & 0.842 & 0.364 \\
+\textit{simpleKT} & 0.875 & 0.858 & 0.324 \\
+SKT & 0.625 & 0.800 & 0.482 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Diagnostic baselines: Synthetic C2 (three learner reshuffles (\texttt{n\_folds}=3); train-only graphs).}
+\label{tab:baseline-synthetic-c2}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{} >{\RaggedRight\arraybackslash}p{0.24\linewidth} *{3}{>{\centering\arraybackslash}X} @{}}
+\toprule
+Model & AUC & ACC & NLL \\
+\midrule
+AKT & 0.873 & 0.808 & 0.407 \\
+BKT & 0.835 & 0.782 & 0.460 \\
+DGEKT & 0.710 & 0.724 & 0.551 \\
+DKT & 0.862 & 0.798 & 0.421 \\
+DyGKT & 0.710 & 0.726 & 0.550 \\
+GIKT & 0.875 & 0.809 & 0.405 \\
+GKT & 0.873 & 0.808 & 0.407 \\
+\textit{simpleKT} & 0.875 & 0.809 & 0.405 \\
+SKT & 0.708 & 0.722 & 0.554 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Diagnostic baselines: Synthetic C5 (three learner reshuffles (\texttt{n\_folds}=3); train-only graphs).}
+\label{tab:baseline-synthetic-c5}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{} >{\RaggedRight\arraybackslash}p{0.24\linewidth} *{3}{>{\centering\arraybackslash}X} @{}}
+\toprule
+Model & AUC & ACC & NLL \\
+\midrule
+AKT & 0.822 & 0.750 & 0.500 \\
+BKT & 0.791 & 0.724 & 0.534 \\
+DGEKT & 0.830 & 0.756 & 0.489 \\
+DKT & 0.826 & 0.754 & 0.493 \\
+DyGKT & 0.826 & 0.751 & 0.492 \\
+GIKT & 0.820 & 0.749 & 0.500 \\
+GKT & 0.810 & 0.738 & 0.526 \\
+\textit{simpleKT} & 0.829 & 0.755 & 0.491 \\
+SKT & 0.810 & 0.740 & 0.511 \\
+\bottomrule
+\end{tabularx}
+\end{table}

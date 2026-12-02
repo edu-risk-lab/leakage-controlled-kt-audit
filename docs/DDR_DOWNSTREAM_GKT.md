@@ -1,5 +1,8 @@
 # Playbook: DDR → downstream stress test cho GKT
 
+This file documents a repository analysis tool. The manuscript under review
+(`paper/submission_JEDM/`) does not report DDR or this stress test.
+
 Mục tiêu reviewer **M4**: bổ sung ít nhất **một backbone graph-KT thứ hai** (GKT) cho C2 — liên kết **DDR (cấu trúc)** với **AUC downstream** sau retrain, song song với sweep DGEKT đã có trong paper (§4.7, Table `tab:ddr-downstream`, Figure S3).
 
 **Trạng thái repo:** `scripts/ddr_downstream.py` hỗ trợ `--model gkt` (mặc định). `results/tables/ddr_downstream.csv` hiện chỉ có **60 dòng DGEKT** (ASSIST + XES3G5M). Chưa có dòng `model=gkt`.

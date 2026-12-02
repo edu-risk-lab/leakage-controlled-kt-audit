@@ -4,48 +4,38 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
 [![CITATION.cff](https://img.shields.io/badge/citation-CITATION.cff-9cf)](CITATION.cff)
 
-Companion **research software** for the manuscript *Bounding graph-mediated
-leakage in knowledge tracing: a train-only audit protocol with a predictive
-exposure measure* (*Engineering Applications of Artificial Intelligence*,
-Elsevier). This repository supports reproducible audit experiments and paper
-artefact generation; it is **not** a new SOTA knowledge-tracing backbone.
+Companion research software for the manuscript *Graph-Construction Leakage in
+Knowledge Tracing: A Provenance Audit*, under review at the *Journal of
+Educational Data Mining* (JEDM). This repository supports reproducible audit
+experiments and paper artefact generation; it is **not** a new SOTA
+knowledge-tracing backbone.
 
-**Canonical submission-ready manuscript package:** `paper/submission_EAAI/`
-(`main_EAAI.tex`, Elsevier `elsarticle` preprint, `refs_EAAI.bib`).
+**Canonical manuscript package:** `paper/submission_JEDM/` (`main_JEDM.tex`,
+`supplementary_JEDM.tex`, `refs_JEDM.bib`, JEDM `jedm.cls`).
+Earlier drafts under other templates are kept under `paper/archive/` and are
+superseded.
 
 **How to cite:** see [§10](#10-citation-licence-and-contact) and `CITATION.cff`.
 
-> **What this repo is.** A protocol and audit pipeline that treats
-> graph-mediated leakage as a *conditional* risk and turns the audit into a
-> **decision-support and leakage risk-scoring layer** for graph-augmented
-> knowledge tracing (KT). It provides: train-only, fold-aware multi-relational
-> concept-graph construction with per-edge provenance; a DAG audit; leakage
-> diagnostics (code columns `ECR_flag`, `ECR_overlap`, `EOC`, `TBVR`; the paper
-> also reports throughput as builder mass / TBMR); cold-start KC stratification; a
-> DAG Disruption Rate (**DDR**) probe over five augmentation operators (four
-> label-agnostic plus the prerequisite-preserving `prereq_preserve`); a
-> **controlled leak-injection** experiment that raises contamination throughput
-> on purpose; an **anchored DDR→downstream** retraining test with a
-> manipulation-check (positive control) that separates graph-reliant from
-> graph-inert backbones; a **reachability-disruption** variant; a sequence
-> **autocorrelation** diagnostic; **bootstrap / paired-\(t\) ΔAUC intervals**,
-> paired **significance tests**, and **exploratory ANOVA**; a **leakage
-> exposure bound** from a CPU census plus one reliance probe; and optional
-> **ground-truth cross-validation** on Junyi (expert prerequisite DAG vs
-> train-only inferred edges).
+> **What this repo is.** A protocol and audit pipeline for concept-graph
+> construction in knowledge tracing. The manuscript uses the constructor's own
+> counts: for each inferred edge, how much transition support came from
+> training interactions and how much from held-out interactions. The same
+> repository also keeps earlier analysis tools — a DAG Disruption Rate (DDR)
+> probe, an exploratory exposure score, cold-start stratification, and
+> noise-floor helpers. Those tools can still be rerun. They are not
+> contributions of the manuscript under review.
 >
-> **Central claim.** A *leakage exposure bound* sizes how far pooling can move
-> headline accuracy from a CPU-only builder census and one graph-reliance probe,
-> without a second training arm. Measuring the structural term as redistributed
-> **weight mass** (not leaked edge count) tightens the bound. On the public
-> corpora tested here, train-only versus full-log and controlled injection shift
-> AUC by at most \(0.010\), sitting at or below a measured training noise floor
-> near \(0.002\) on the primary cell, so the figures **bound the graph channel
-> rather than resolve it**. Accuracy is a poor detector of this contamination.
+> **Central claim of the manuscript.** Indicators computed from the split and
+> the exported graph cannot separate a training-only construction from a
+> contaminated one when both runs export the same graph. On the three public
+> benchmarks, cycle removal deletes a large share of candidate edges, and the
+> pattern-overlap indicator is saturated even for clean training-only graphs.
+> Telling the two cases apart needs a provenance record written by the
+> constructor.
 >
 > **What this repo is NOT.** A new KT baseline aimed at SOTA. No claim that the
-> audit raises accuracy, nor about real-world learning outcomes or joint
-> self-supervised graph pretraining.
+> audit raises accuracy, nor about real-world learning outcomes.
 
 ---
 
@@ -58,7 +48,7 @@ artefact generation; it is **not** a new SOTA knowledge-tracing backbone.
    - [4.6 DDR→downstream, anchored + multi-seed (GPU)](#46-ddrdownstream-anchored--multi-seed-gpu)
    - [4.7 Sequence autocorrelation](#47-sequence-autocorrelation-diagnostic)
    - [4.8 Significance testing](#48-significance-testing)
-   - [4.9 Controlled leak injection (two-factor "high-throughput" cell)](#49-controlled-leak-injection-two-factor-high-throughput-cell)
+   - [4.9 Controlled leak injection](#49-controlled-leak-injection)
    - [4.10 Inferential summaries (ΔAUC CIs, ANOVA, epoch/parity)](#410-inferential-summaries-auc-cis-anova-epochparity)
 5. [Per-stage commands](#5-per-stage-commands) ([graph_builder API](#51-graph_builder-python-api))
 6. [Outputs and where they live](#6-outputs-and-where-they-live)
@@ -100,7 +90,7 @@ multi-fold baselines. Junyi preprocess + graph stages are memory-heavy; prefer
 **Sanity.** `split_checker` should report no learner leakage and temporal
 ordering OK. `dag_audit` may report `cycles_before` hitting the **representative
 cycle cap (100)** on dense graphs; the pruning loop still runs until the graph
-is acyclic (see `paper/submission_EAAI/main_EAAI.tex` / `src/dag_audit.py`).
+is acyclic (see `src/dag_audit.py`).
 
 **Reports.** `results/reports/p0_diagnostic_report.md` aggregates available
 CSVs and markdown reports.
@@ -316,10 +306,10 @@ Follow **A → B** once per machine; then choose **one track** under **C**. Comm
 18. DDR line figures (after `dag_disruption` CSVs exist): `bash scripts/make_all_figures.sh`.  
 19. Paper `\input{...}` tables from existing CSVs: `python scripts/generate_paper_artifacts.py`.
 
-**Track 6 — DDR→downstream, anchored + multi-seed (GPU, paper §4.7)**  
-20. Requires parquet + fold graphs (`e_pre_train_only.csv`) for the chosen dataset, plus the pyKT backend ([§2.2](#22-dependencies)). Perturbs `E_pre` per operator/strength, retrains a graph-consuming KT model (`--model`, default `gkt`; `gikt` is rejected as it ignores `E_pre`), and links DDR to test AUC. The paper runs three seeds **plus** a near-empty-graph anchor (`edge_drop`/`node_drop` at `p=0.90`) as a manipulation check / positive control ([§4.6](#46-ddrdownstream-anchored--multi-seed-gpu)):
+**Track 6 — DDR→downstream, anchored + multi-seed (GPU repository tool)**  
+20. Requires parquet + fold graphs (`e_pre_train_only.csv`) for the chosen dataset, plus the pyKT backend ([§2.2](#22-dependencies)). Perturbs `E_pre` per operator/strength, retrains a graph-consuming KT model (`--model`, default `gkt`; `gikt` is rejected as it ignores `E_pre`), and links DDR to test AUC. This repository track runs three seeds **plus** a near-empty-graph anchor (`edge_drop`/`node_drop` at `p=0.90`) as a manipulation check. It is an analysis tool in the repo, not a result reported by the current manuscript ([§4.6](#46-ddrdownstream-anchored--multi-seed-gpu)):
     ```bash
-    # Reproduce the paper protocol (seeds 42/17/1234 + p=0.90 anchors, per-seed shards):
+    # Repository track (seeds 42/17/1234 + p=0.90 anchors, per-seed shards):
     bash scripts/run_ddr_downstream_gkt_multiseed.sh                    # all datasets
     DATASETS="configs/xes3g5m.yaml" bash scripts/run_ddr_downstream_gkt_multiseed.sh  # primary only
     # Windows: .\scripts\run_ddr_downstream_gkt_multiseed.ps1
@@ -344,7 +334,7 @@ Follow **A → B** once per machine; then choose **one track** under **C**. Comm
     python -m scripts.run_significance_testing
     ```
 
-**Track 9 — Controlled leak injection (two-factor "high-throughput" cell, paper §4.3)**  
+**Track 9 — Controlled leak injection (repository tool)**  
 23. Deliberately raises contamination throughput on XES3G5M fold 0 and records both the structural audit indicators (builder mass, TBMR) and downstream AUC per backbone ([§4.9](#49-controlled-leak-injection-two-factor-high-throughput-cell)):
     ```bash
     python -m scripts.run_leak_injection     # CPU: structural indicators -> leak_injection.{csv,tex} (Table S17)
@@ -352,7 +342,7 @@ Follow **A → B** once per machine; then choose **one track** under **C**. Comm
     ```
 
 **Track 10 — Reachability disruption + inferential tables**  
-24. A6 reachability-disruption variant (offline, after Track 6 shards exist) and the paper's inferential/appendix tables ([§4.10](#410-inferential-summaries-auc-cis-anova-epochparity)):
+24. A6 reachability-disruption variant (offline, after Track 6 shards exist) and repository inferential tables ([§4.10](#410-inferential-summaries-auc-cis-anova-epochparity)). These tables are tools in the repo, not results of the current manuscript:
     ```bash
     python -m scripts.reachability_disruption \
       --results results/q1/ddr_downstream_gkt/ddr_downstream_gkt_seed42.csv --perturb-seed 42
@@ -493,16 +483,17 @@ recorded alongside the DDR of that perturbation. A positive DDR↔(AUC drop)
 correlation shows DDR is predictive; `prereq_preserve` (low DDR at matched
 budget) should degrade accuracy least.
 
-**Anchored protocol (paper §4.7).** A null DDR↔AUC relationship is ambiguous — it
-can mean "DDR does not predict AUC" *or* "this backbone ignores the graph". The
-paper therefore gates every interpretation on a **manipulation check / positive
+**Anchored protocol (repository tool).** A null DDR↔AUC relationship is ambiguous — it
+can mean "DDR does not predict AUC" *or* "this backbone ignores the graph". This
+track therefore gates interpretation on a **manipulation check / positive
 control**: a near-empty-graph **anchor** (`edge_drop` and `node_drop` at
 `p=0.90`, DDR ≈ 0.9–1.0). A backbone whose AUC barely moves even under total
 destruction is graph-inert (low-reliance anchor; e.g. DGEKT everywhere, GKT on
 ASSISTments) and its correlation carries no downstream meaning. GKT on XES3G5M
 **passes** the check (near-total destruction costs 0.07–0.09 AUC), so there
-DDR↔AUC is interpretable (Pearson r ≈ 0.97). The paper runs **three seeds
-(42, 17, 1234)** for CI / noise-floor / ANOVA power. Because
+DDR↔AUC is interpretable (Pearson r ≈ 0.97). The track runs **three seeds
+(42, 17, 1234)**. Noise-floor and interval summaries from this track stay in
+the repository; the current manuscript does not report them. Because
 `ddr_downstream.py`/`merge_ddr_downstream.py` dedupe by
 `(dataset, model, fold, operator, p)` **without** seed, each seed is written to a
 **separate shard**; use the bundled runner rather than a single `--out`:
@@ -541,7 +532,7 @@ adjacency are valid here, because DDR perturbs `E_pre`:
 
 > **Requires** the pyKT backend ([§2.2](#22-dependencies)) and a GPU for
 > realistic runtime. GKT is the slowest; an RTX 3090 handles ASSISTments and
-> XES3G5M (GKT on Junyi is impractical and is omitted, matching the paper). For a
+> XES3G5M (GKT on Junyi is impractical and is omitted). For a
 > faster turnaround, run `--model dgekt` (or `skt`/`dygkt`) instead.
 
 ```bash
@@ -606,18 +597,18 @@ Outputs: `results/tables/significance_tests.csv` and
 public-benchmark paired table `results/tables/significance_tests_public.tex`
 (`tab:significance-public`, Table S11) is emitted by
 `scripts/generate_phase_c_tables.py`. With three folds the Wilcoxon two-sided
-\(p\) cannot fall below `0.25`, so significance claims rest on the paired
-\(t\)-test and on the ΔAUC intervals ([§4.10](#410-inferential-summaries-auc-cis-anova-epochparity);
-see `paper/submission_EAAI/main_EAAI.tex`).
+\(p\) cannot fall below `0.25`, so any reading of these tests rests on the paired
+\(t\)-test and on the ΔAUC intervals ([§4.10](#410-inferential-summaries-auc-cis-anova-epochparity)).
+The current manuscript does not use these tests as evidence.
 
-### 4.9 Controlled leak injection (two-factor "high-throughput" cell)
+### 4.9 Controlled leak injection
 
-Realises the dangerous cell of the two-factor model (paper §4.3): on XES3G5M
-fold 0 it deliberately injects test-fold transitions to raise contamination
-**throughput**, then shows that the structural audit fires first (builder mass /
-TBMR rise monotonically while the learner-disjoint flag stays 0) while downstream
-AUC stays near flat for sequence-only backbones and can dip slightly for GKT
-(verified Server A GPU run, 2026-07-23).
+On XES3G5M fold 0 this repository track adds sampled test rows to the
+constructor input and records structural indicators. Downstream AUC from the
+2026-07-23 training runs is kept with those logs. The current manuscript
+reports provenance ratios from a later reconstruction and does not attribute
+that historical AUC change to test membership, because the graphs of those
+training runs were not retained.
 
 ```bash
 python -m scripts.run_leak_injection   # CPU: |E_pre|, builder mass, TBMR vs injection rate
@@ -625,15 +616,14 @@ python -m scripts.run_injection_auc    # GPU (pyKT): downstream AUC per backbone
 python -m scripts.collect_injection_auc  # regenerate Table S18 from cache
 ```
 
-Outputs: `results/tables/leak_injection.{csv,tex}` (structural indicators,
-Table S17) and `results/tables/downstream_auc_injection.tex`
-(Table S18 verified @20%: \textit{simpleKT} ${+}0.0004$, GKT ${-}0.010$,
-GIKT ${+}0.0002$ AUC vs clean fold~0).
+Outputs: `results/tables/leak_injection.{csv,tex}` (structural indicators)
+and `results/tables/downstream_auc_injection.tex` (historical AUC log).
 
 ### 4.10 Inferential summaries (ΔAUC CIs, ANOVA, epoch/parity)
 
-The paper's **primary** inferential evidence is the ΔAUC interval, not a binary
-\(p\)-value. Regenerate the appendix inferential/robustness tables:
+These commands regenerate repository diagnostic tables (ΔAUC intervals, ANOVA,
+epoch notes). They are not evidence in the current manuscript. Regenerate them
+with:
 
 ```bash
 python -m scripts.bootstrap_auc_ci            # paired-t 95% (or learner-bootstrap) Delta-AUC
@@ -649,9 +639,9 @@ python scripts/generate_training_parity.py    # compute/epoch parity note
 | `scripts/generate_gkt_epoch_ablation.py` | `gkt_epoch_ablation*.tex` | S21–S22 |
 | `scripts/generate_training_parity.py` | `training_parity.tex` | S15 |
 
-> Both ANOVA tables are **exploratory** (n = 3 folds/cell → underpowered); the
-> paper reads their \(p\)-values as descriptive and defers a powered ANOVA to the
-> completed multi-seed GKT sweep ([§4.6](#46-ddrdownstream-anchored--multi-seed-gpu)).
+> Both ANOVA tables are descriptive repository diagnostics (n = 3 folds/cell).
+> The current manuscript does not use them
+> ([§4.6](#46-ddrdownstream-anchored--multi-seed-gpu)).
 > `bootstrap_auc_ci.py` prefers pooled `results/predictions/<ds>/fold_*/<model>.parquet`
 > (export via `scripts/export_predictions.py`) and falls back to paired-\(t\) over
 > `baseline_fold_results.csv`.
@@ -759,20 +749,20 @@ See `tests/test_graph_builder_train_only.py` for examples.
 
 ## 7. Paper artefacts, reproduction map, and LaTeX build
 
-- **Manuscript (canonical / submission-ready):** `paper/submission_EAAI/main_EAAI.tex`
-  with bibliography `paper/submission_EAAI/refs_EAAI.bib`. Class: Elsevier
-  `elsarticle` single-column `preprint` (double-anonymized). Upload notes:
-  `paper/submission_EAAI/ELSEVIER_LATEX_UPLOAD.md` and
-  `paper/submission_EAAI/SUBMISSION_CHECKLIST.md`.
-- **Supplementary PDF:** `paper/submission_EAAI/supplementary_EAAI.tex`
-  (build after the main PDF so `xr` can read `main_EAAI.aux`).
-- An earlier Springer APIN package remains under `paper/submission_APIN/` as
-  an archive of a withdrawn submission; do not treat it as canonical.
+- **Canonical manuscript package:** `paper/submission_JEDM/` (`main_JEDM.tex`,
+  `supplementary_JEDM.tex`, `refs_JEDM.bib`, JEDM `jedm.cls`).
+  Earlier drafts under other templates are kept under `paper/archive/` and are
+  superseded.
+- **Supplementary:** `paper/submission_JEDM/supplementary_JEDM.tex`
+  (build after the main PDF so `xr` can read `main_JEDM.aux`).
 
-### 7.1 Paper table/figure → how to reproduce
+### 7.1 Repository artefacts → how to reproduce
 
 Run the pipeline (§4) first; then each artefact is regenerated by the script
-below. Table numbers `Sxx` are the appendix labels used in the manuscript.
+below. Many of these outputs are tools in the repository. Only the tables
+copied into `paper/submission_JEDM/` are part of the manuscript under review.
+Labels such as `Sxx` below are historical artefact names, not the supplement
+numbering of the current manuscript.
 
 | Paper table / figure (label) | Regenerated by | Source CSV / stage |
 |---|---|---|
@@ -793,43 +783,39 @@ below. Table numbers `Sxx` are the appendix labels used in the manuscript.
 | Autocorrelation (`tab:autocorrelation`) | `compute_autocorrelation.py` → `plot_autocorrelation.py` | `data/processed/<ds>.parquet` |
 | Cold-start strata (`tab:cold-start-*`, S12–S13) | `cold_start_report` → `generate_paper_artifacts.py` | `cold_start_metrics.csv` |
 | Ground-truth CV (`tab:gt-validation*`, S14) | `run_gt_cross_validation_junyi.py` | `results/gt_validation/junyi/` |
-| **Leakage exposure bound** (`tab:leakage-exposure`, S25) | `scripts/leakage_exposure.py` | `results/tables/leakage_exposure.csv` |
+| Exploratory exposure score (repository tool; not in the current manuscript) | `scripts/leakage_exposure.py` | `results/tables/leakage_exposure.csv` |
 | KC-graph figures | `plot_kt_graph_figures.py` | fold-0 exports |
 | DDR curves `fig_ddr_*` | `dag_disruption` / `make_all_figures.sh` | `dag_disruption_summary.csv` |
 
 > Metric naming: the CSV columns are `ecr_flag`, `ecr_overlap`, `eoc`, `tbvr`
-> (`src/leakage_metrics.py`). The paper uses `ECR_flag` as the structural gate and
-> additionally reports **throughput** as builder mass / TBMR in the injection
-> experiment ([§4.9](#49-controlled-leak-injection-two-factor-high-throughput-cell)).
+> (`src/leakage_metrics.py`). Scripts can also record throughput as builder
+> mass / TBMR ([§4.9](#49-controlled-leak-injection)). The current manuscript
+> reports \(R_E\), \(R_S\), and \(d_C\) instead.
 
 ### 7.2 Build the PDF
 
 Compile the canonical package only:
 
 ```bash
-cd paper/submission_EAAI
-pdflatex -interaction=nonstopmode main_EAAI.tex && bibtex main_EAAI && \
-  pdflatex main_EAAI.tex && pdflatex main_EAAI.tex
-pdflatex -interaction=nonstopmode supplementary_EAAI.tex
-pdflatex -interaction=nonstopmode supplementary_EAAI.tex
+cd paper/submission_JEDM
+pdflatex -interaction=nonstopmode main_JEDM.tex && bibtex main_JEDM && \
+  pdflatex main_JEDM.tex && pdflatex main_JEDM.tex
+pdflatex -interaction=nonstopmode supplementary_JEDM.tex
+pdflatex -interaction=nonstopmode supplementary_JEDM.tex
 ```
 
 ```powershell
-cd paper\submission_EAAI
-pdflatex -interaction=nonstopmode main_EAAI.tex
-bibtex main_EAAI
-pdflatex -interaction=nonstopmode main_EAAI.tex
-pdflatex -interaction=nonstopmode main_EAAI.tex
-pdflatex -interaction=nonstopmode supplementary_EAAI.tex
-pdflatex -interaction=nonstopmode supplementary_EAAI.tex
+cd paper\submission_JEDM
+pdflatex -interaction=nonstopmode main_JEDM.tex
+bibtex main_JEDM
+pdflatex -interaction=nonstopmode main_JEDM.tex
+pdflatex -interaction=nonstopmode main_JEDM.tex
+pdflatex -interaction=nonstopmode supplementary_JEDM.tex
+pdflatex -interaction=nonstopmode supplementary_JEDM.tex
 ```
 
-`elsarticle.cls` and `elsarticle-num.bst` live beside the manuscript (generated
-from the CTAN `elsarticle` distribution under `docs/elsarticle/`). After
-regenerating tables/figures under `results/`, copy the needed snippets into
-`paper/submission_EAAI/` (or re-run the packaging script
-`paper/submission_EAAI/_make_em_zip.ps1`) before rebuilding. See
-`paper/submission_EAAI/BUILD_INSTRUCTIONS.txt`.
+`jedm.cls` and `acmtrans.bst` live beside the manuscript. Build the main file
+before the supplement so `xr` can read `main_JEDM.aux`.
 
 ### 7.3 Full regeneration recipe
 
@@ -898,8 +884,9 @@ leakage-controlled-kt-audit/
 │   ├── xes3g5m.yaml
 │   └── synthetic_c{2,5}.yaml
 ├── paper/
-│   ├── submission_EAAI/        # CANONICAL EAAI package (main_EAAI.tex + assets)
-│   └── submission_APIN/        # archive of a withdrawn Springer submission
+│   ├── submission_JEDM/        # canonical JEDM manuscript
+│   ├── archive/                # earlier drafts; superseded
+│   └── submission_APIN/        # earlier template; superseded
 ├── docs/
 │   ├── DDR_DOWNSTREAM_GKT.md   # GPU playbook: anchored DDR->downstream (GKT)
 │   └── Q1_GPU_EXPERIMENTS.md   # GPU experiment tracking / wall-clock notes
@@ -969,25 +956,23 @@ If you use this software or protocol, please cite the companion article:
 
 > Tuan Dao Minh, Khanh-Trinh Nguyen, Duong Nguyen Tien, Quoc Khanh Ngo,
 > Van-Hau Nguyen, Le Hoang Son.
-> *Bounding graph-mediated leakage in knowledge tracing: a train-only audit
-> protocol with a predictive exposure measure*.
-> Engineering Applications of Artificial Intelligence (Elsevier), 2026.
-> Manuscript under submission.
+> *Graph-Construction Leakage in Knowledge Tracing: A Provenance Audit*.
+> Journal of Educational Data Mining, 2026.
+> Manuscript under review.
 
 Machine-readable metadata: [`CITATION.cff`](CITATION.cff).
-Bibliography source used in the paper: `paper/submission_EAAI/refs_EAAI.bib`
+Bibliography source used in the paper: `paper/submission_JEDM/refs_JEDM.bib`
 (volume / pages / DOI will be updated upon publication).
 
 ```bibtex
 @article{dao2026leakage,
-  title   = {Bounding graph-mediated leakage in knowledge tracing: a
-             train-only audit protocol with a predictive exposure measure},
+  title   = {Graph-Construction Leakage in Knowledge Tracing:
+             A Provenance Audit},
   author  = {Dao Minh, Tuan and Nguyen, Khanh-Trinh and Nguyen Tien, Duong
              and Ngo, Quoc Khanh and Nguyen, Van-Hau and Le, Hoang Son},
-  journal = {Engineering Applications of Artificial Intelligence},
+  journal = {Journal of Educational Data Mining},
   year    = {2026},
-  note    = {Manuscript under submission},
-  publisher = {Elsevier}
+  note    = {Manuscript under review}
 }
 ```
 

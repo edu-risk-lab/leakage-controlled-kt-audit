@@ -1,0 +1,87 @@
+%=============================================================================
+% Supplementary material. Anonymized.
+% Build main_JEDM.aux before this file (xr cross-references).
+%=============================================================================
+\RequirePackage{xcolor}
+\documentclass[11pt]{article}
+\newcommand{\Description}[1]{}
+\usepackage[letterpaper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{ragged2e}
+\usepackage{makecell}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{siunitx}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,shapes.geometric,shapes.misc,calc,patterns}
+\usepackage{xr}
+
+\usepackage{xurl}
+\urlstyle{tt}
+\makeatletter\@ifundefined{path}{}{\let\path\relax}\makeatother
+\DeclareUrlCommand\path{\urlstyle{tt}}
+\makeatletter
+\@ifundefined{burl}{\newcommand{\burl}[1]{\path{#1}}}{\renewcommand{\burl}[1]{\path{#1}}}
+\makeatother
+\usepackage{hyperref}
+\usepackage{cleveref}
+\setcounter{secnumdepth}{3}
+
+\newcommand{\Epre}{\ensuremath{E_{\text{pre}}}}
+\newcommand{\Esim}{\ensuremath{E_{\text{sim}}}}
+\newcommand{\KC}{knowledge component}
+\newcommand{\KCs}{knowledge components}
+\newcommand{\DDR}{\textsc{DDR}}
+\newcommand{\GKTdeltavec}{$-0.041$}
+\newcommand{\GKTthirtydeltavec}{\texttt{n/a}}
+\newcommand{\GKTthirtydeltaci}{\texttt{n/a}}
+\newcommand{\GKTthirtyseedFortydeltaci}{\texttt{n/a}}
+\newcommand{\GKTepochgain}{+0.003451}
+\newcommand{\GKTconfigsensci}{[$-0.004$, $+0.011$]}
+\newcommand{\GIKTdeltavec}{$+0.003$}
+
+
+
+
+
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thesection}{S\arabic{section}}
+\begin{document}\title{Supplementary material: Graph-Construction Leakage in Knowledge Tracing: A Provenance Audit}\author{}\date{}\maketitle
+
+\section{Earlier injection runs}
+Tables~\ref{tab:leak-injection} and~\ref{tab:injection-auc} come from the injection training runs whose graphs were not retained. The reconstruction in the main text reproduces their candidate counts, which agrees with, but does not prove, identity of the graphs. The learner-overlap flag is zero by design because injection leaves the learner assignment unchanged, and the pattern-overlap rate is already 1.000 at 0\% injection. LTES describes the timing of training evidence and has not been validated as a detector of test input. The AUC values cannot be attributed to test membership, because injection also changes the volume of the constructor input and the adjacency of events.
+\input{leak_injection.tex}
+\input{downstream_auc_injection.tex}
+
+\section{Training-only versus pooled graphs by model}
+Tables~\ref{tab:graph-ablation-junyi}--\ref{tab:graph-ablation-xes3g5m} report fold-0 results at the default builder setting for each graph-based model. AUC on ASSISTments 2012 and Junyi Academy is close to its ceiling for all models.
+\input{graph_ablation_public.tex}
+
+\paragraph{Repeated run at the default setting.} Our notes record one further GKT run at the default builder setting on XES3G5M fold~0 with training seed 17, for which the pooled-minus-training-only difference in test AUC was $+0.0017$. The paired training-only and pooled AUC values of this run were not exported, so the difference cannot be checked against Table~10 of the main text. It is reported here for completeness and is not used in the main analysis.
+
+\section{Graph and indicator diagnostics}
+Table~\ref{tab:dag-audit} summarizes the cycle-removal step, and Table~\ref{tab:leakage-metrics} extends Table~8 of the main text to all datasets. Some tables also report two small synthetic logs (Synthetic C2 and C5) that were used to check the pipeline; they are not analyzed in the main text. All quantities in this section are computed after construction and describe pattern recurrence rather than constructor input. Acyclicity is a structural property and does not establish prerequisite validity.
+\input{dag_audit_summary.tex}
+\input{leakage_metrics.tex}
+
+\section{Baseline diagnostics}
+Training budgets differ across models. Neural models are evaluated on test predictions after checkpoint selection by validation AUC; BKT is evaluated on validation and test rows together. The tables describe the runs and are not compute-matched rankings.
+\input{baseline_results_full.tex}
+
+\section{Cold-start diagnostics}
+Stratum metrics are computed on pooled validation and test predictions.
+\input{cold_start_comparison.tex}
+\input{cold_start_by_stratum.tex}
+
+\section{Comparison with the Junyi Academy expert annotation}
+The values are reported without directional interpretation. Edge precision and recall, direction agreement, and reachability all depend on the direction conventions of the two graphs, which have not been rechecked for this revision; node Jaccard does not. Directed transition edges are not equated with pedagogical prerequisites.
+\input{gt_validation_table.tex}
+\input{gt_validation_extended.tex}
+\end{document}

@@ -4,44 +4,51 @@ message: >-
   (preferred) and, optionally, this software repository.
 type: software
 title: >-
-  Bounding graph-mediated leakage in knowledge tracing (companion code)
+  Graph-Construction Leakage in Knowledge Tracing (companion code)
 abstract: >-
-  Companion code for a train-only audit protocol and leakage exposure bound
-  for graph-enhanced knowledge tracing. The repository provides fold-aware
-  graph construction, DAG audit, leakage diagnostics, cold-start
-  stratification, DDR probes, controlled leak injection, exposure-bound
-  tables, and paper artefact generation. It is not a new SOTA KT backbone.
+  Companion code for a provenance audit of concept-graph construction in
+  graph-based knowledge tracing. The repository provides fold-aware graph
+  construction, a constructor-written support record, and paper artefact
+  generation. Earlier analysis tools (DDR probes, an exploratory exposure
+  score, cold-start stratification) remain in the repository and are not
+  claims of the current manuscript. It is not a new SOTA KT backbone.
 authors:
   - family-names: Dao Minh
     given-names: Tuan
     orcid: https://orcid.org/0009-0009-1641-6813
     email: tuanymc@utehy.edu.vn
-    affiliation: Hung Yen University of Technology and Education
+    affiliation: Hung Yen University of Technology and Engineering
   - family-names: Nguyen
     given-names: Khanh-Trinh
     orcid: https://orcid.org/0009-0004-3739-0484
     email: trinhnk@utehy.edu.vn
-    affiliation: Hung Yen University of Technology and Education
+    affiliation: Hung Yen University of Technology and Engineering
   - family-names: Nguyen Tien
     given-names: Duong
     orcid: https://orcid.org/0009-0007-1104-7129
     email: duongnt@utehy.edu.vn
-    affiliation: Hung Yen University of Technology and Education
+    affiliation: Hung Yen University of Technology and Engineering
   - family-names: Ngo
     given-names: Quoc Khanh
     orcid: https://orcid.org/0009-0001-9250-6433
     email: quockhanhngo.official@gmail.com
-    affiliation: Vietnam National University
+    affiliation: >-
+      Advanced International Research Center on Applied Artificial
+      Intelligence, Information Technology Institute, Vietnam National
+      University, Hanoi, Vietnam
   - family-names: Nguyen
     given-names: Van-Hau
     orcid: https://orcid.org/0000-0002-3256-5626
     email: nvhau66@gmail.com
-    affiliation: Hung Yen University of Technology and Education
+    affiliation: Hung Yen University of Technology and Engineering
   - family-names: Le
     given-names: Hoang Son
     orcid: https://orcid.org/0000-0001-6356-0046
     email: sonlh@vnu.edu.vn
-    affiliation: Vietnam National University
+    affiliation: >-
+      Advanced International Research Center on Applied Artificial
+      Intelligence, Information Technology Institute, Vietnam National
+      University, Hanoi, Vietnam
 repository-code: https://github.com/edu-risk-lab/leakage-controlled-kt-audit
 url: https://github.com/edu-risk-lab/leakage-controlled-kt-audit
 license: MIT
@@ -51,14 +58,12 @@ keywords:
   - knowledge tracing
   - concept graphs
   - data leakage
-  - DAG audit
-  - cold-start
+  - data provenance
   - reproducibility
 preferred-citation:
   type: article
   title: >-
-    Bounding graph-mediated leakage in knowledge tracing: a train-only
-    audit protocol with a predictive exposure measure
+    Graph-Construction Leakage in Knowledge Tracing: A Provenance Audit
   authors:
     - family-names: Dao Minh
       given-names: Tuan
@@ -79,10 +84,7 @@ preferred-citation:
       given-names: Hoang Son
       orcid: https://orcid.org/0000-0001-6356-0046
   year: 2026
-  journal: Engineering Applications of Artificial Intelligence
-  publisher:
-    name: Elsevier
+  journal: Journal of Educational Data Mining
   notes: >-
-    Manuscript under submission to Engineering Applications of Artificial
-    Intelligence (EAAI, Elsevier). Update volume, pages, and DOI upon
-    publication. Canonical PDF source: paper/submission_EAAI/main_EAAI.tex
+    Manuscript under review at the Journal of Educational Data Mining.
+    Canonical source: paper/submission_JEDM/main_JEDM.tex

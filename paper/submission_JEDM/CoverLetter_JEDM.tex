@@ -1,0 +1,41 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{setspace}
+\setstretch{1.08}
+\pagestyle{empty}
+\setlength{\parskip}{0.65em}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+\noindent
+Van-Hau Nguyen\\
+Hung Yen University of Technology and Engineering\\
+Hung Yen, Vietnam\\
+nvhau66@gmail.com
+
+\vspace{0.4em}
+\noindent 2 December 2026
+
+\vspace{0.6em}
+\noindent Dear Editor,
+
+We submit the manuscript ``Graph-Construction Leakage in Knowledge Tracing: A Provenance Audit'' for consideration as a research article in the \emph{Journal of Educational Data Mining}. The manuscript is not under review elsewhere.
+
+Graph-based knowledge tracing models depend on relations among knowledge components, and when no curated graph is available these relations are inferred from the same logs that later supply the test data. A learner-disjoint split keeps test learners out of parameter fitting but does not record which interactions the graph constructor read. The manuscript proposes a provenance audit in which the constructor records, for each inferred edge, how much support came from training and from held-out interactions, and it makes explicit that indicators computed after construction cannot recover this information when the exported graph is the same.
+
+The empirical part applies the audit to XES3G5M, ASSISTments 2012, and Junyi Academy using existing runs of our pipeline. Cycle removal deleted 37 to 47 percent of the candidate edges, and the usual pattern-overlap indicator was saturated even for clean graphs. In a reconstruction on one XES3G5M split, adding 20 percent of the test interactions to the constructor input gave held-out support to 99.2 percent of the retained edges while contributing 2.7 percent of their support. In a separate comparison, pooled construction produced 103 to 2,276 candidate edges absent from the training-only graph, while GKT test AUC differed by at most 0.0015 at a single training seed. The manuscript states the scope of each result, distinguishes the audit as specified from the parts implemented in the reported runs, and closes with a reporting record that we fill in for our own pipeline.
+
+We believe the paper fits the journal because it addresses evaluation practice for an active family of student models and gives authors and reviewers a concrete way to document graph provenance.
+
+The manuscript is submitted non-anonymized; author names, contributions, and the code location appear in the article itself. During preparation, the authors used ChatGPT and Cursor for manuscript restructuring, language refinement, and internal-consistency checking. The authors reviewed and edited all content and take full responsibility for it. The authors declare no competing interests and received no funding for this work.
+
+Thank you for your consideration.
+
+\vspace{0.8em}
+\noindent Van-Hau Nguyen\\
+Corresponding author, on behalf of the authors
+
+\end{document}

@@ -1,0 +1,15 @@
+% Delta AUC values copied from graph_ablation_public.tex (= graph_ablation_full.tex, 29/11/2026 build).
+\begin{table}[ht]
+\centering
+\caption{Pooled-minus-training-only test AUC at the default builder setting, fold~0, for five graph-based models (earlier graph export; values as exported, rounded to three decimals). Differences were computed before rounding, so an entry may differ from the difference of the rounded values in Supplementary Tables~S3--S5; an entry shown as $0.000$ has magnitude below $0.0005$. GKT was not trained on Junyi Academy. SKT and DyGKT served as implementation checks and are not used for model ranking. Absolute AUC values are in Supplementary Tables~S3--S5.}
+\label{tab:fivemodel}
+\footnotesize
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Dataset & GKT & GIKT & SKT & DyGKT & DGEKT\\\midrule
+XES3G5M & $+0.002$ & $0.000$ & $0.000$ & $-0.003$ & $0.000$\\
+ASSISTments 2012 & $0.000$ & $0.000$ & $0.000$ & $0.000$ & $0.000$\\
+Junyi Academy & -- & $0.000$ & $-0.003$ & $0.000$ & $0.000$\\
+\bottomrule
+\end{tabular}
+\end{table}

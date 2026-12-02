@@ -59,25 +59,29 @@ audit/20*/
 *.lot
 paper/submission_APIN/main_APIN.pdf
 
+# Local earlier drafts. Not part of the public manuscript package.
+paper/archive/submission_IDA/
+paper/archive/submission_JEDM_earlier_draft/
+paper/submission_JEDM_VI/
+
 # ---------------------------------------------------------------------------
-# EAAI submission directory: LaTeX sources are tracked, anything the build or
-# scripts/generate_*.py regenerate is not. Table fragments and figures are
-# copies synced from results/tables/ and results/figures/.
+# Archived EAAI draft: LaTeX sources that were already tracked stay tracked.
+# Generated copies and the Elsevier class files stay out of git.
 # ---------------------------------------------------------------------------
-paper/submission_EAAI/*.pdf
-paper/submission_EAAI/*.docx
-paper/submission_EAAI/*.doc
-paper/submission_EAAI/*.bbl
-paper/submission_EAAI/*.spl
-paper/submission_EAAI/*.csv
-paper/submission_EAAI/elsarticle*.cls
-paper/submission_EAAI/elsarticle*.bst
-paper/submission_EAAI/_em_stage/
-paper/submission_EAAI/*.tex
-!paper/submission_EAAI/main_EAAI.tex
-!paper/submission_EAAI/supplementary_EAAI.tex
-!paper/submission_EAAI/title_page.tex
-!paper/submission_EAAI/graphical_abstract.tex
+paper/archive/submission_EAAI/*.pdf
+paper/archive/submission_EAAI/*.docx
+paper/archive/submission_EAAI/*.doc
+paper/archive/submission_EAAI/*.bbl
+paper/archive/submission_EAAI/*.spl
+paper/archive/submission_EAAI/*.csv
+paper/archive/submission_EAAI/elsarticle*.cls
+paper/archive/submission_EAAI/elsarticle*.bst
+paper/archive/submission_EAAI/_em_stage/
+paper/archive/submission_EAAI/*.tex
+!paper/archive/submission_EAAI/main_EAAI.tex
+!paper/archive/submission_EAAI/supplementary_EAAI.tex
+!paper/archive/submission_EAAI/title_page.tex
+!paper/archive/submission_EAAI/graphical_abstract.tex
 
 # Upstream elsarticle distribution, re-downloadable from CTAN
 docs/elsarticle/

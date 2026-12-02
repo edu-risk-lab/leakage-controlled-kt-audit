@@ -1,0 +1,489 @@
+%=============================================================================
+% Anonymized manuscript for the Journal of Educational Data Mining.
+% Author identities, ORCID, contributions, and the repository URL are on
+% title_page.tex only. This file is the reviewer manuscript.
+%
+% BUILD (in this directory):
+%   pdflatex main_JEDM
+%   bibtex main_JEDM
+%   pdflatex main_JEDM
+%   pdflatex main_JEDM
+%=============================================================================
+\RequirePackage{xcolor}
+\documentclass[notitlepage,12pt]{jedm}
+
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{ragged2e}
+\usepackage{makecell}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\usepackage{helvet}
+\usepackage{url}
+\urlstyle{tt}
+\makeatletter
+\@ifundefined{burl}{\newcommand{\burl}[1]{\url{#1}}}{\renewcommand{\burl}[1]{\url{#1}}}
+\makeatother
+\emergencystretch=3em
+
+\newcounter{prop}
+\newenvironment{proposition}{\refstepcounter{prop}\par\medskip\noindent\textbf{Observation~\theprop.}\itshape\ }{\par\medskip}
+\newenvironment{proofblock}{\par\noindent\textit{Proof.}\ }{\hfill$\square$\par\medskip}
+
+\begin{document}
+\title{Graph-Construction Leakage in Knowledge Tracing: A Provenance Audit}
+\author{%
+Tuan Dao Minh$^{1}$, Khanh-Trinh Nguyen$^{1}$, Duong Nguyen Tien$^{1}$,
+Quoc Khanh Ngo$^{2}$,\\
+Van-Hau Nguyen$^{1,*}$, Le Hoang Son$^{2}$\\[0.7em]
+{\normalsize $^{1}$\,Hung Yen University of Technology and Engineering, Hung Yen, Vietnam}\\
+{\normalsize $^{2}$\,Advanced International Research Center on Applied Artificial
+Intelligence,}\\
+{\normalsize \phantom{$^{2}$\,}Information Technology Institute, Vietnam National University,
+Hanoi, Vietnam}\\[0.5em]
+{\normalsize $^{*}$\,Corresponding author: \texttt{nvhau66@gmail.com}}%
+}\date{}\maketitle
+
+\begin{abstract}
+Graph-based knowledge tracing (KT) models use relations among knowledge components that are often inferred from the same interaction logs used for evaluation. If held-out interactions reach the graph constructor, they add support to graph edges even when model parameters are fitted on training learners only, and a learner-disjoint split does not reveal this. We propose a provenance audit in which the constructor records, for each inferred edge, the transition support contributed by training and by held-out interactions, summarized by the share of edges with any held-out support and the held-out share of total support. We make explicit that indicators computed from the split and the exported graph cannot distinguish runs that export the same graph from different inputs. On three public benchmarks, cycle removal deleted 37--47\% of candidate edges, and the pattern-overlap rate was 0.988--1.000 even for clean training-only graphs. In a reconstruction on one XES3G5M split, adding 20\% of the test interactions to the constructor input gave held-out support to 99.2\% of the retained edges while contributing 2.7\% of their total support. Separately, pooled construction under four builder settings produced 103 to 2,276 candidate edges absent from the training-only graph, while GKT test AUC differed by $-0.0015$ to $+0.0006$ at training seed 42. We also give a reporting record for graph-based KT evaluations and fill it in for our own pipeline.
+
+\textbf{Keywords:} knowledge tracing, concept graphs, data leakage, data provenance, evaluation
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+Knowledge tracing (KT) estimates what a learner knows from the sequence of their past responses and predicts how they will answer next~\cite{corbett1995bkt,piech2015dkt,ghosh2020akt,liu2023simplekt}. Graph-based KT models add relations among knowledge components (KCs), such as prerequisite or similarity links, and propagate information along them~\cite{nakagawa2019gkt,yang2021gikt,tong2020skt,dygkt2024,dgekt2024,xu2026gbktsurvey}. When no curated KC graph exists, the relations are usually inferred from interaction logs, and in benchmark studies these are the same logs that later supply the test data. Graph-based models are often motivated by sparse data: a KC with few training interactions can borrow information from its neighbors. Sparse KCs are also where held-out interactions can weigh most in construction, since a handful of held-out transitions may decide whether a rare KC receives an edge at all.
+
+Benchmark protocols take care to keep training and test learners apart and to control leakage through sequences and labels~\cite{liu2022pykt,badran2025labelleakage}. The KC graph is a further input to the model, and it is built by a separate step. Suppose a directed transition between two KCs occurs 40 times among training learners and 20 times among test learners. A graph built from the pooled log gives the edge a support of 60, which may be enough to pass a threshold that 40 would not pass. The model is then trained only on training learners, yet one of its inputs already reflects the behavior of the test cohort. Whenever those test interactions would be unavailable at the time the graph is built for deployment, this is leakage in the sense of \citeN{kaufman2012leakage} and \citeN{kapoor2023leakage}.
+
+The same transition can also occur in both training and test logs when the constructor reads training records only; we call this \emph{pattern recurrence}. The case in which the constructor actually counts held-out records we call \emph{input contamination}. The usual checks, a test that learner sets are disjoint and the share of graph edges that also appear in held-out logs, are computed after construction from the split and the exported graph. Section~\ref{sec:audit} shows that such checks cannot separate the two cases when the exported graph is the same, and Section~\ref{sec:results} shows that on our data the overlap check is saturated even for clean graphs. Telling the two cases apart requires a record written by the constructor itself.
+
+This paper develops such a record and examines what it reveals on three public KT benchmarks. We address three research questions.
+\begin{itemize}
+\item[RQ1] How strongly do the filters and the cycle-removal step of a transition-based constructor shape the inferred graph?
+\item[RQ2] Do indicators computed after construction reflect whether held-out interactions were supplied to the constructor?
+\item[RQ3] How do the candidate edge set and test AUC differ between training-only and pooled construction under different builder settings?
+\end{itemize}
+Table~\ref{tab:contrib} lists the contributions, the evidence for each, and the scope within which the evidence holds. The study concerns the graph-construction step; label, feature, and temporal leakage elsewhere in a KT pipeline require separate checks, and learning outcomes lie outside its scope.
+
+\begin{table}[ht]
+\centering
+\caption{Contributions, supporting evidence, and scope.}
+\label{tab:contrib}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{} >{\RaggedRight\arraybackslash}p{0.33\linewidth} >{\RaggedRight\arraybackslash}p{0.27\linewidth} >{\RaggedRight\arraybackslash}X @{}}
+\toprule
+Contribution & Evidence & Scope\\\midrule
+C1. A provenance audit for graph construction: a support record written by the constructor, two summary ratios, and a statement of what post-construction indicators can detect & Section~\ref{sec:audit}: Algorithm~\ref{alg:audit}, Observation~\ref{prop:invariance}, worked example (Table~\ref{tab:toy}) & Graph-construction step of transition-based KC graph builders\\
+C2. An empirical audit on three public benchmarks (RQ1--RQ3) & Section~\ref{sec:results}: Tables~\ref{tab:data}--\ref{tab:fivemodel}, Figure~\ref{fig:ratios} & XES3G5M, ASSISTments 2012, Junyi Academy; AUC comparison for GKT on one split at one training seed\\
+C3. A reporting record for graph-based KT evaluations, applied to our own pipeline & Section~\ref{sec:record}: Tables~\ref{tab:record}--\ref{tab:cost} & Evaluations that use inferred KC graphs\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Related work}
+\label{sec:related}
+\subsection{Leakage and reporting in machine-learning evaluation}
+\citeN{kaufman2012leakage} defined leakage as the use, during model development, of information that would be unavailable when the model makes predictions, and proposed ways to formulate, detect, and avoid it. \citeN{kapoor2023leakage} later surveyed published studies across many fields and found leakage to be a recurring cause of overoptimistic results; their taxonomy includes preprocessing applied to training and test data together. The REFORMS recommendations~\cite{kapoor2024reforms} turned these observations into reporting items for machine-learning-based science, including items on data preprocessing and leakage. Documentation proposals such as datasheets~\cite{gebru2021datasheets} ask dataset creators to record how data were collected and processed. Our reporting record follows the same idea for a narrower object: the auxiliary graph that a KT model consumes.
+
+\subsection{Evaluation practice in knowledge tracing}
+Results in KT depend on evaluation choices. \citeN{pelanek2015metrics} reviewed the metrics used to evaluate student models and discussed how the choice of metric shapes the conclusions drawn. \citeN{xiong2016deeper} found that 23.6\% of the rows in the ASSISTments 2009--2010 release were duplicates and that this, together with other data-preparation choices, had inflated the performance reported for deep KT; they also pointed to problems in how sequences with several skills per item are handled. \citeN{gervet2020when} compared KT model families on several datasets and found that their relative performance depends on dataset characteristics. The pyKT library~\cite{liu2022pykt} standardized preprocessing and evaluation for deep KT, and \citeN{badran2025labelleakage} addressed label leakage within KT models. These studies concern rows, labels, and sequences. We apply the same scrutiny to the support counts from which auxiliary KC graphs are built.
+
+\subsection{Graph-based knowledge tracing}
+GKT represents knowledge states on the nodes of a KC graph and updates them through graph neural networks~\cite{nakagawa2019gkt}. GIKT aggregates question--skill relations with graph convolution~\cite{yang2021gikt}, SKT propagates influence over several KC relations~\cite{tong2020skt}, and DyGKT and DGEKT use dynamic and dual graph structures~\cite{dygkt2024,dgekt2024}. A recent survey in this journal reviews these models from structural and propagation perspectives~\cite{xu2026gbktsurvey}. The relations they use come from expert annotation, from item--KC co-occurrence, or from inference on response logs. In the third case, the logs that feed the constructor become part of the evaluation design, and their provenance needs to be reported in the same way as the split itself.
+
+\subsection{Inferring prerequisite relations}
+Prerequisite relations can be learned from course materials and concept descriptions~\cite{lin2016moocprereq,bai2025survey} or inferred from learner data~\cite{annabi2023prereq,zhou2024psikt}. Temporal precedence in practice logs is a weaker signal: the order in which learners attempt KCs also reflects how a platform sequences content and which exercises learners choose. We therefore call the relations studied here \emph{directed transition edges}. They may serve as candidate prerequisites, but acyclicity alone does not make them pedagogical prerequisites, and Section~\ref{sec:rq1} shows how much of the candidate set the cycle-removal step discards.
+
+\section{Provenance audit}
+\label{sec:audit}
+\subsection{Setting and notation}
+A processed log is split by learner into training, validation, and test interactions $D_{\rm tr}$, $D_{\rm va}$, and $D_{\rm te}$; we write $H=D_{\rm va}\cup D_{\rm te}$ for the held-out part. A constructor $B$ with configuration $\theta$ receives an input $D_B$ and returns a graph $G=B(D_B;\theta)$ with edge set $E$ and weights $w$. Training-only construction requires $D_B\subseteq D_{\rm tr}$. Pooled construction uses the complete processed log. External resources, such as an expert prerequisite map, need their own statement of availability at construction time. Table~\ref{tab:notation} collects the notation.
+
+\begin{table}[ht]
+\centering
+\caption{Notation.}
+\label{tab:notation}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{} >{\RaggedRight\arraybackslash}p{0.24\linewidth} >{\RaggedRight\arraybackslash}X @{}}
+\toprule
+Symbol & Meaning\\\midrule
+$D_{\rm tr}, D_{\rm va}, D_{\rm te}$ & Training, validation, and test interactions (learner-disjoint)\\
+$H$ & Held-out interactions, $D_{\rm va}\cup D_{\rm te}$\\
+$D_B$ & Interactions supplied to the constructor\\
+$\theta=(q,k,K)$ & Builder configuration: support quantile, per-source cap, global cap\\
+$s(e)$ & Transition support of a candidate edge $e$ computed from $D_B$\\
+$s_{\rm tr}(e), s_H(e)$ & Parts of $s(e)$ contributed by training and by held-out interactions\\
+$C$ & Candidate edges after filtering and before cycle removal\\
+$E$, $w$ & Retained edges after cycle removal and their weights\\
+$R_E$, $R_S$ & Share of retained edges with held-out support; held-out share of total support\\
+$d_C$ & Number of candidates present under pooled but not under training-only construction\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Construction rule}
+\label{sec:construction}
+For each learner, interactions are ordered by timestamp, and the constructor counts a transition $c_t\rightarrow c_{t+1}$ whenever two consecutive interactions involve different KCs. Candidates then pass three filters: transitions below the $q$-th quantile of support are dropped, each source KC keeps at most its $k$ best-supported destinations, and at most $K$ candidates are kept overall. The defaults are $q=0.95$, $k=5$, and $K=5000$. Each candidate receives the weight $w(e)=s(e)/s_{\max}$, where $s_{\max}$ is the largest candidate support. Cycles are removed by repeatedly deleting the lowest-weight edge on a detected cycle until a topological order exists; detection enumerates at most 100 elementary cycles per round with Johnson's algorithm~\cite{johnson1975finding}, and every deletion is logged. Similarity edges connect KCs whose training-fold item sets reach a Jaccard similarity of 0.10. The available records do not specify how rows of questions tagged with several KCs, equal timestamps, or ties at the caps are handled; Section~\ref{sec:threats} discusses the consequences.
+
+\subsection{Provenance record and summary ratios}
+The audit adds one change to the constructor: every counted transition is credited either to $s_{\rm tr}$ or to $s_H$, according to the split of the learner who produced it. Because learners are disjoint across splits, each transition belongs to exactly one part, and $s(e)=s_{\rm tr}(e)+s_H(e)$. Algorithm~\ref{alg:audit} specifies the audit as we propose it; Section~\ref{sec:sources} states which of its parts were implemented in the runs reported here. For a nonempty retained edge set $E$ with positive total support, we summarize the record by
+\begin{align}
+R_E&=\frac{|\{e\in E: s_H(e)>0\}|}{|E|},\label{eq:re}\\
+R_S&=\frac{\sum_{e\in E}s_H(e)}{\sum_{e\in E}\bigl[s_{\rm tr}(e)+s_H(e)\bigr]}.\label{eq:rs}
+\end{align}
+$R_E$ describes how widely held-out support is spread across edges, and $R_S$ describes how much of the total support it represents. The two can differ by orders of magnitude, so we always report them together. If $E$ is empty or has zero total support, both ratios are undefined and reported as such. Both are simple descriptive quantities; what matters is that they are computed from the constructor's own counts. They refer to retained edges, and Section~\ref{sec:threats} discusses what they leave out. The counts must come from the construction run itself. A later recount of matching transitions in $H$ measures pattern recurrence rather than input. On a correctly built training-only graph both ratios are zero by construction. Their usefulness lies in the fact that they \emph{can} be nonzero, which by Observation~\ref{prop:invariance} no quantity computed after export can be.
+
+When training-only and pooled construction are compared under the same $\theta$, we also count the candidates that appear only under pooling,
+\begin{equation}
+d_C=|C_{\rm pool}\setminus C_{\rm tr}|.
+\end{equation}
+$d_C$ counts changes in membership. Candidates present in both sets may also have received held-out support; their changes show up in $s_H$ but not in $d_C$.
+
+\begin{algorithm}[ht]
+\caption{Transition-graph construction with a provenance record}
+\label{alg:audit}
+\begin{algorithmic}[1]
+\Require constructor input $D_B$ with a split label for each learner; configuration $(q,k,K)$
+\Ensure retained edges $E$, weights $w$, provenance record $\{(e,s_{\rm tr}(e),s_H(e))\}$, deletion log, $R_E$, $R_S$
+\State $s_{\rm tr}(e)\gets 0$ and $s_H(e)\gets 0$ for every ordered pair $e$ of distinct KCs
+\For{each learner $u$ in $D_B$, with interactions ordered by timestamp}
+  \For{each consecutive pair with KCs $c_t\neq c_{t+1}$}
+    \If{$u$ is a training learner} \State $s_{\rm tr}(c_t,c_{t+1}) \gets s_{\rm tr}(c_t,c_{t+1})+1$
+    \Else \State $s_H(c_t,c_{t+1}) \gets s_H(c_t,c_{t+1})+1$ \EndIf
+  \EndFor
+\EndFor
+\State $s \gets s_{\rm tr}+s_H$; \ $C \gets$ candidates passing the quantile $q$, per-source cap $k$, and global cap $K$
+\State $w(e)\gets s(e)/\max_{e'\in C}s(e')$ for $e\in C$; \ $E\gets C$
+\While{$E$ contains a cycle}
+  \State delete the lowest-weight edge on a detected cycle from $E$ and log it
+\EndWhile
+\If{$E=\emptyset$ or $\sum_{e\in E}s(e)=0$} \State report $R_E$ and $R_S$ as undefined
+\Else \State compute $R_E$ and $R_S$ by Eqs.~\eqref{eq:re}--\eqref{eq:rs}
+\EndIf
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{What post-construction indicators can detect}
+\label{sec:indicators}
+Three indicators are commonly available after a graph has been exported. The \emph{learner-overlap flag} equals one if any learner appears in more than one split. The \emph{pattern-overlap rate} is the share of exported edges whose transition also occurs in $H$. The \emph{post-hoc held-out share} of an edge, $\pi_e$, is the fraction of its matching transitions in the complete log that come from $H$, counted after construction. All three are functions of the split and the exported graph; the logs themselves are fixed once the split is fixed.
+
+\begin{proposition}
+\label{prop:invariance}
+Let $\phi$ be any statistic computed from the split assignment and the exported edge set $E$. Consider two construction runs on the same split that export the same $E$ but receive different inputs, for example $D_B\subseteq D_{\rm tr}$ in one run and $D_B\cap H\neq\emptyset$ in the other. Then $\phi$ takes the same value in both runs. The same holds for statistics that also use the weights $w$, provided both runs export the same weights.
+\end{proposition}
+
+\begin{proofblock}
+The arguments of $\phi$ coincide in the two runs, and $D_B$ is not among them.
+\end{proofblock}
+
+The observation is elementary; we state it because it makes explicit which information an audit must access. When two construction histories export the same graph, statistics of this kind cannot distinguish them and therefore cannot, on their own, certify training-only construction. The provenance record avoids this limitation because $s_H$ is written while $D_B$ is being read. When contamination changes $E$, post-construction indicators may of course change as well; Section~\ref{sec:rq2} examines whether they did so on our data.
+
+\subsection{Other construction rules}
+Algorithm~\ref{alg:audit} is written for transition counts. For constructors based on other interaction statistics, such as co-occurrence, the record would keep each statistic separately for training and held-out input. For graphs learned jointly with a KT model, the relevant record covers the data, preprocessing, and model selection that shaped the graph; for expert graphs, it covers the source and date of the annotation. We have not tested these extensions.
+
+\subsection{A worked example}
+\label{sec:toy}
+Table~\ref{tab:toy} illustrates the definitions on four KCs, A to D, with a single threshold in place of the three filters: a candidate is retained if its support is at least 2. The numbers are invented for illustration. Training learners produce the transitions A$\to$B three times, B$\to$C twice, and C$\to$D once. We consider two held-out logs. In case~I, held-out learners produce A$\to$B once. In case~II, they produce A$\to$B once and C$\to$D once.
+
+\begin{table}[ht]
+\centering
+\caption{Worked example (illustrative numbers). A candidate is retained if its support is at least 2. Pattern overlap is the share of retained edges whose transition occurs in the held-out log. The example has no cycles, so candidates and retained edges coincide.}
+\label{tab:toy}
+\footnotesize
+\begin{tabular}{@{}lllcccc@{}}
+\toprule
+Held-out log & Run & Retained edges & Pattern overlap & $d_C$ & $R_E$ & $R_S$\\\midrule
+Case I & Training-only & A$\to$B, B$\to$C & 1/2 & -- & 0 & 0\\
+       & Pooled        & A$\to$B, B$\to$C & 1/2 & 0 & 1/2 & 1/6\\
+Case II & Training-only & A$\to$B, B$\to$C & 1/2 & -- & 0 & 0\\
+        & Pooled        & A$\to$B, B$\to$C, C$\to$D & 2/3 & 1 & 2/3 & 1/4\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In case~I, pooling raises the support of A$\to$B from 3 to 4, but the retained edge set is unchanged. The learner-overlap flag is zero in both runs and the pattern overlap is 1/2 in both, as Observation~\ref{prop:invariance} requires. The provenance record differs: in the pooled run one of two edges has held-out support ($R_E=1/2$), and held-out transitions make up one of six units of support ($R_S=1/6$). The weights also differ, since B$\to$C has weight $2/3$ in the training-only run and $1/2$ in the pooled run, so a statistic that uses weights could change here. In case~II, the held-out transition lifts C$\to$D to the threshold, $d_C=1$, and the pattern overlap rises to 2/3. Here the indicator does change, but only because a new edge entered the graph; the same rise would follow if C$\to$D had crossed the threshold through additional training data.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw, rounded corners=2pt, minimum width=2.1cm, minimum height=0.75cm, align=center},
+  arr/.style={-{Stealth[length=2mm]}, thick},
+  recur/.style={-{Stealth[length=2mm]}, thick, dashed, gray}]
+\node[box] (tr1) at (0,1.1) {Training\\interactions};
+\node[box] (ho1) at (0,-0.6) {Held-out\\interactions};
+\node[box] (b1) at (2.9,1.1) {Constructor};
+\node[box] (g1) at (5.6,1.1) {Exported\\graph};
+\draw[arr] (tr1) -- (b1); \draw[arr] (b1) -- (g1);
+\draw[recur] (ho1.east) -| node[pos=0.25, below, gray, align=center]{same transitions\\observed later} (g1.south);
+\node[font=\small\bfseries, anchor=west] at (-1.05,2.15) {(a) Pattern recurrence};
+\begin{scope}[xshift=7.6cm]
+\node[box] (tr2) at (0,1.1) {Training\\interactions};
+\node[box] (ho2) at (0,-0.6) {Held-out\\interactions};
+\node[box] (b2) at (2.9,1.1) {Constructor};
+\node[box] (g2) at (5.6,1.1) {Exported\\graph};
+\node[box, fill=gray!12] (r2) at (5.6,-0.6) {Provenance\\record};
+\draw[arr] (tr2) -- (b2); \draw[arr] (b2) -- (g2);
+\draw[arr] (ho2.east) -- ++(0.9,0) |- ([yshift=-2pt]b2.west);
+\draw[arr] (b2.south) |- (r2.west);
+\node[font=\small\bfseries, anchor=west] at (-1.05,2.15) {(b) Input contamination};
+\end{scope}
+\end{tikzpicture}
+\caption{Two ways in which held-out interactions relate to an inferred graph. In (a), the constructor reads training interactions only, and held-out learners happen to show the same transitions. In (b), held-out interactions are part of the constructor input. Indicators computed from the split and the exported graph see the same objects in both panels; the provenance record is written by the constructor and therefore distinguishes them.}
+\label{fig:concept}
+\end{figure}
+
+\section{Data and experimental setup}
+\label{sec:setup}
+\subsection{Datasets}
+We use three public benchmarks: XES3G5M~\cite{xes3g5m2023}, ASSISTments 2012~\cite{heffernan2006assist}, and Junyi Academy~\cite{junyi_dataset,chang2015junyi}. Table~\ref{tab:data} reports the processed logs and the fold-0 training-only graphs. XES3G5M is the primary dataset. On ASSISTments 2012 and Junyi Academy, the neural KT models in our runs reach test AUC above 0.95 (supplementary baseline tables). Near-ceiling values leave little room for differences, so we use these two datasets for the construction and indicator analyses rather than for AUC comparisons. ASSISTments 2012 has a single-skill Q-matrix, so the Jaccard rule yields an empty set of similarity edges.
+
+\begin{table}[ht]
+\centering
+\caption{Processed logs and fold-0 training-only transition graphs. Candidates are counted before cycle removal; density is retained edges divided by $|V|(|V|-1)$, where $|V|$ is the number of KCs that appear in the graph (Graph KCs).}
+\label{tab:data}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\linewidth}{@{} >{\RaggedRight\arraybackslash}X rrrrr rrrrr @{}}
+\toprule
+Dataset & Learners & Items & KCs & Rows & \makecell{Mean\\length} & \makecell{Graph\\KCs} & \makecell{Candi-\\dates} & \makecell{Deleted\\(cycles)} & Retained & Density\\\midrule
+XES3G5M & 18,066 & 7,652 & 865 & 6,413,353 & 355.0 & 455 & 1,162 & 461 & 701 & 0.0034\\
+ASSISTments 2012 & 29,018 & 53,086 & 265 & 2,711,602 & 93.4 & 139 & 413 & 152 & 261 & 0.0136\\
+Junyi Academy & 247,606 & 722 & 722 & 25,925,992 & 104.7 & 573 & 2,152 & 1,013 & 1,139 & 0.0035\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Splits, models, and graph use}
+Learners are split 70/10/20 into training, validation, and test sets. Three splits are generated with seeds 42, 43, and 44; each reshuffles the full learner population, so a learner can be a test learner in more than one split. Fold~0 is the split with seed 42.
+
+The AUC comparison uses GKT~\cite{nakagawa2019gkt}, trained for at most 10 epochs with batch size 4. Checkpoints are selected by validation AUC, and test AUC is computed on test sequences. GKT consumes a single row-normalized KC adjacency matrix built from the exported graph; GIKT additionally uses the question--KC structure of the training fold. The available records do not state how transition and similarity edges are combined in the GKT matrix. At the default builder setting, GIKT, SKT, DyGKT, and DGEKT were also trained with training-only and pooled graphs on all three datasets (supplementary tables). Training budgets differ across these models, so the runs serve only to compare graphs within each model.
+
+\subsection{Analyses and sources of evidence}
+\label{sec:sources}
+The three research questions draw on results produced at different times and from different artifacts. Table~\ref{tab:sources} lists, for each result, where it comes from. We keep reconstructed graphs and historical training runs separate throughout, and each number is interpreted within its own row of the table.
+
+\begin{table}[ht]
+\centering
+\caption{Sources of the reported evidence.}
+\label{tab:sources}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{} >{\RaggedRight\arraybackslash}p{0.27\linewidth} >{\RaggedRight\arraybackslash}p{0.31\linewidth} >{\RaggedRight\arraybackslash}X @{}}
+\toprule
+Result & Artifact & Coverage\\\midrule
+Graph statistics (RQ1) & Fold-0 training-only graph exports and deletion logs & Three datasets, fold 0\\
+Builder census (RQ1, RQ3) & Constructor runs under six settings & XES3G5M, three splits\\
+Post-construction indicators on clean graphs (RQ2) & Training-only graph exports & Three datasets, three splits\\
+Provenance ratios under injection (RQ2) & Graphs reconstructed from the processed log & XES3G5M, fold 0\\
+Indicators and AUC of earlier injection runs & Run records; graphs not retained & XES3G5M, fold 0 (supplement only)\\
+AUC under four builder settings (RQ3) & GKT training runs & XES3G5M, fold 0, training seed 42\\
+Five-model comparison at the default setting & Training runs on an earlier graph export & Three datasets, fold 0 (summary in Table~\ref{tab:fivemodel}; full results in the supplement)\\
+Audit cost (Section~\ref{sec:record}) & One timed audit run per dataset & Three datasets, fold 0\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Algorithm~\ref{alg:audit} is a specification, and the runs reported here implement it only in part. Table~\ref{tab:implstatus} lists the status of each component. In particular, training and held-out support were counted separately only in the injection reconstruction, and several details of the construction rule could not be confirmed from the code or configuration available for this paper.
+
+\begin{table}[ht]
+\centering
+\caption{Implementation status of the audit components in the reported runs.}
+\label{tab:implstatus}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{} >{\RaggedRight\arraybackslash}p{0.36\linewidth} >{\RaggedRight\arraybackslash}X @{}}
+\toprule
+Component of Algorithm~\ref{alg:audit} & Status in the reported runs\\\midrule
+Transition counting, filters $q$, $k$, $K$, and weighting & Used in all constructor runs (Section~\ref{sec:construction}; Table~\ref{tab:census})\\
+Cycle removal with a deletion log & Used; deletion counts reported in Table~\ref{tab:data}\\
+Separate counting of $s_{\rm tr}$ and $s_H$; $R_E$ and $R_S$ & Injection reconstruction only (Table~\ref{tab:injection}); training-only graphs have $s_H=0$ by construction\\
+Treatment of multi-KC rows, equal timestamps, and ties at the caps & Not confirmed from the available code or configuration (Section~\ref{sec:threats})\\
+Combination of transition and similarity edges in the GKT adjacency matrix & Not confirmed from the available code or configuration\\
+Timing & Existing audit pipeline only (Table~\ref{tab:cost}); provenance logging was not timed\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+For RQ2 we reconstructed the injection graphs. On fold~0 of XES3G5M, a fraction $p\in\{0,0.05,0.20\}$ of the test rows was sampled without replacement with seed $42+100p$ and added to the training rows supplied to the transition-edge constructor; validation rows were left out. The selected test rows were ordered by timestamp within each learner, and training and test transitions were counted separately and summed for filtering and weighting. Sampling can make two events adjacent that were not adjacent in the full sequence, so the counts describe this construction rule. The graphs of the earlier injection training runs were not retained. The reconstruction reproduces the recorded candidate counts (1,162, 1,378, and 1,417), which agrees with, but does not prove, identity of the graphs. We therefore report the AUC of the earlier runs only in the supplement, separately from the reconstructed provenance.
+
+\section{Results}
+\label{sec:results}
+\subsection{RQ1: How the construction rule shapes the graph}
+\label{sec:rq1}
+Cycle removal is far from a minor clean-up step. On fold~0 it deleted 461 of 1,162 candidates on XES3G5M (39.7\%), 152 of 413 on ASSISTments 2012 (36.8\%), and 1,013 of 2,152 on Junyi Academy (47.1\%) (Table~\ref{tab:data}). On all three datasets, the detector reached its cap of 100 cycles in at least one round, so the transition graphs contained at least that many elementary cycles. The cycles may reflect learners moving back and forth between KCs, the order in which content is presented, or the way questions tagged with several KCs are represented in the log (Section~\ref{sec:threats}). In each case, a large part of the directed structure is removed by a rule that deletes the weakest edge on each detected cycle. The retained graphs have many sources and sinks: 129 roots and 73 leaves among the 455 KCs of the XES3G5M graph, 34 and 23 among 139 on ASSISTments 2012, and 90 and 92 among 573 on Junyi Academy (Supplementary Table~S6). Between 16\% and 28\% of the KCs in each graph are roots.
+
+
+The filters, in turn, determine the size of the graph. Table~\ref{tab:census} reports the number of training-only candidates on XES3G5M under six settings. At the default setting there are 1,162 candidates; lowering $q$ to 0.5 and removing both caps raises the number to 17,211. In four of the six settings the binding filter is the per-source cap $k$, which at the default setting also limits every KC to at most five outgoing edges. Two studies that use the same data, the same split, and the same transition rule can therefore work with candidate sets that differ by more than an order of magnitude. The builder configuration is part of the experimental setup and needs to be reported with it.
+
+\input{m4_qk_census.tex}
+
+\subsection{RQ2: Post-construction indicators and provenance}
+\label{sec:rq2}
+\paragraph{Clean graphs.} Table~\ref{tab:posthoc} reports post-construction indicators for the training-only graphs, which by construction contain no held-out support. In this subsection \emph{exported edges} means the transition and similarity edges present after cycle removal, which number 1,516 to 1,526 on XES3G5M; the 701 edges in Tables~\ref{tab:data} and~\ref{tab:injection} are transition edges only. The pattern overlap is 1.000 on ASSISTments 2012 and Junyi Academy and 0.988 on XES3G5M: almost every exported edge also occurs as a transition among held-out learners. The 90th percentile of the post-hoc held-out share $\pi_e$ lies between 0.334 and 0.355. On XES3G5M, 7.9\% of the exported edges have $\pi_e>0.5$. Read as statements about the constructor input, these values would suggest heavy contamination of graphs that have none. They are instead what recurrence alone produces. The post-hoc share is therefore not an estimate of the held-out share of input; its 90th percentile exceeds 0.33 on graphs whose held-out input is zero by construction. The value near 0.3 has a simple source: 30\% of the learners belong to the validation and test sets, so a transition that is equally common among all learners will have a post-hoc held-out share near 0.3 whenever held-out learners contribute a similar share of the interactions.
+
+\input{posthoc_indicators.tex}
+
+\paragraph{Graphs with injected test interactions.} Table~\ref{tab:injection} and Figure~\ref{fig:ratios} report the provenance ratios of the reconstructed graphs. Without injection, no retained edge has test support. With 5\% of the test rows added, 80.8\% of the 823 retained edges receive test support, while test transitions make up 0.38\% of total support. At 20\%, the figures are 99.2\% of 850 edges and 2.7\% of support. A single edge shows the pattern at small scale: one edge retained in all three graphs has 1,574 training transitions and 0, 1, and 8 test transitions, respectively. Held-out evidence reaches almost every retained edge while remaining a small fraction of the total, which is why $R_E$ and $R_S$ have to be read together.
+
+\begin{table}[ht]\centering
+\caption{Provenance ratios of the reconstructed XES3G5M injection graphs (fold 0). Candidates are counted before cycle removal; retained edges, $R_E$, and $R_S$ after it.}
+\label{tab:injection}
+\footnotesize
+\begin{tabular}{@{}rrrrr@{}}\toprule
+Test rows added & Candidates & Retained & $R_E$ & Test transitions / total ($R_S$)\\\midrule
+0\%  & 1,162 & 701 & 0.0\%  & 0 / 1,593,637 (0\%)\\
+5\%  & 1,378 & 823 & 80.8\% & 6,335 / 1,648,081 (0.38\%)\\
+20\% & 1,417 & 850 & 99.2\% & 45,914 / 1,696,309 (2.7\%)\\\bottomrule
+\end{tabular}\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.78\linewidth]{fig_provenance_ratios.pdf}
+\caption{Share of retained edges with test support ($R_E$) and test share of total support ($R_S$) in the reconstructed XES3G5M injection graphs. Values from Table~\ref{tab:injection}.}
+\label{fig:ratios}
+\end{figure}
+
+The records of the earlier injection runs (Supplementary Table~S1) also contain post-construction indicators. These records are not paired with verified identical reconstructed graphs, so we read them only for what they show about the indicators themselves. The learner-overlap flag is 0.000 at all three rates; this follows from the design, since injection adds rows but leaves the learner assignment unchanged. The pattern-overlap rate is 1.000 at all three rates and was already at its maximum without injection. The records list the overlap next to candidate counts, whereas Table~\ref{tab:posthoc} reports it for exported transition and similarity edges, so the values 1.000 and 0.988 need not refer to the same edge set. The historical records do not establish whether the exported edge sets were identical across rates, so Observation~\ref{prop:invariance} is not used to explain the indicator values in these runs. The two indicators stayed constant because one is fixed by design and the other was already saturated. The late-training evidence share LTES moved from 0.754 to 0.776 and 0.779; it measures the timing of training evidence and has not been validated as a detector of test input.
+
+\subsection{RQ3: Training-only and pooled construction}
+\label{sec:rq3}
+Pooling the complete log changes the candidate set under every builder setting, and the size of the change depends on the setting (Table~\ref{tab:census}). At the default setting, 103 candidates appear only under pooling on fold~0, and between 96 and 106 across the three splits. At $q=0.5$ and $K=\infty$, the number of pooled-only candidates rose from 136 to 634 and 2,276 as $k$ changed from 5 to 20 and $\infty$. When the global cap binds ($K=1000$), only 10 candidates are pooled-only on fold~0 (6 to 10 across splits), which suggests that the 1,000 best-supported transitions differ little between the two inputs. A comparison at a single configuration can therefore make pooling look almost inconsequential or highly consequential, depending on which filter binds.
+
+\input{m4_phase_b_auc.tex}
+
+Table~\ref{tab:auc} relates these differences to GKT test AUC on fold~0. The pooled-minus-training-only differences are $+0.0006$, $-0.0015$, $-0.0005$, and $-0.0004$ at the four settings, while the training-only AUC itself rises from 0.8336 at the default setting to 0.8524 without a per-source cap. Each setting was trained once, with seed 42, and seed-to-seed variation could not be quantified from the exported tables; a repeated run at the default setting that appears in our notes without paired AUC values is described in Supplementary Section~S2. With one split and essentially one seed per setting, these numbers describe the observed runs. They do not establish that pooling leaves AUC unchanged, and they do not show a trend across settings.
+
+
+The five-model comparison at the default setting points the same way (Table~\ref{tab:fivemodel}). Across GKT, GIKT, SKT, DyGKT, and DGEKT, the largest absolute pooled-minus-training-only AUC difference on fold~0 was 0.003 on XES3G5M and on Junyi Academy, and below 0.001 on ASSISTments 2012. These runs used an earlier graph export, so the GKT value on XES3G5M ($+0.002$) differs from the $+0.0006$ in Table~\ref{tab:auc}; and the AUC values on ASSISTments 2012 and Junyi Academy are close to their ceiling.
+
+\input{ablation_delta_summary.tex}
+
+RQ2 and RQ3 rest on different experiments and are not combined. Neither shows that AUC is insensitive to graph leakage in general; both indicate that evidence about a graph's provenance has to come from the construction step.
+
+\section{Applying the reporting record}
+\label{sec:record}
+Table~\ref{tab:record} lists the items we recommend recording for an evaluation that uses an inferred KC graph and fills them in for our own XES3G5M fold-0 pipeline. The record applies general reporting recommendations for data splitting and leakage~\cite{kapoor2024reforms} to the graph-construction step, and stable identifiers or checksums should link its rows.
+
+\begin{table}[ht]
+\centering
+\caption{Reporting record for graph-based KT evaluations, filled in for XES3G5M fold 0. Entries in italics were not available in the records used for this paper.}
+\label{tab:record}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{} >{\RaggedRight\arraybackslash}p{0.17\linewidth} >{\RaggedRight\arraybackslash}p{0.33\linewidth} >{\RaggedRight\arraybackslash}X @{}}
+\toprule
+Stage & Items to record & XES3G5M, fold 0\\\midrule
+Data and split & Dataset version; preprocessing; learner membership of each split; split seed & 18,066 learners, 6,413,353 processed rows, 865 KCs; 70/10/20 learner split, seed 42\\
+Constructor input & Interactions supplied to the constructor and their split membership; external resources & Training learners (training-only); complete log (pooled); training rows plus sampled test rows, seed $42+100p$ (injection). \emph{Row identifiers are not part of the exported tables}\\
+Builder configuration & Transition rule; $q$, $k$, $K$; weighting; tie-breaking; cycle-removal rule & Consecutive transitions with $c_t\neq c_{t+1}$; $q=0.95$, $k=5$, $K=5000$; $w=s/s_{\max}$; lowest-weight deletion, at most 100 cycles per round; Jaccard 0.10 for similarity edges. \emph{Treatment of multi-KC rows, equal timestamps, and ties not documented}\\
+Graph export & Candidate and retained edges; per-edge $s_{\rm tr}$ and $s_H$; deletion log; $R_E$, $R_S$ & 1,162 candidates; 461 deleted; 701 retained transition edges; about 1,500 exported edges including similarity edges; $R_E=R_S=0$\\
+Evaluation & Graph consumed by each run; model configuration and seed; checkpoint rule; evaluation rows; predictions & GKT, at most 10 epochs, batch size 4, seed 42; checkpoint by validation AUC; test sequences; training-only AUC 0.8336. \emph{Combination of transition and similarity edges in the GKT matrix not documented}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Filling in the record for our own pipeline exposed four gaps. The graphs of the earlier injection runs were discarded, which is why their AUC values cannot be linked to the reconstructed provenance. The treatment of multi-KC rows, equal timestamps, and ties at the caps is undocumented, and Section~\ref{sec:threats} explains why it matters; so is the way transition and similarity edges are combined in the GKT adjacency matrix. Finally, the paired AUC values of the repeated default run were left out of the exported tables. The numbers in Section~\ref{sec:results} stand as reported, but each gap limits what a reader can verify, and each would have been closed by recording the corresponding item when the run was made.
+
+Table~\ref{tab:cost} reports the measured cost of the existing audit pipeline for one fold-0 run, which loads the log, builds the training-only graph, removes cycles, and computes the post-construction indicators and per-edge shares. It ran on a CPU in 1.6 to 18.1 minutes, with a peak memory of 0.6 to 5.1~GiB. The additional cost of construction-time provenance logging was not measured; in Algorithm~\ref{alg:audit} it amounts to a second counter in the same pass over the data.
+
+\begin{table}[ht]
+\centering
+\caption{Measured cost of the existing audit pipeline for one fold-0 run on a single CPU host. The three-fold column multiplies the fold-0 time by three and is an estimate, not a measurement. Construction-time provenance logging is not included.}
+\label{tab:cost}
+\footnotesize
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Dataset & Rows & Fold-0 time & Est.\ three folds & Peak memory & Retained edges\\\midrule
+ASSISTments 2012 & 2,711,602 & 1.6 min & 4.7 min & 599 MiB & 261\\
+XES3G5M & 6,413,353 & 3.2 min & 9.7 min & 1.2 GiB & 701\\
+Junyi Academy & 25,925,992 & 18.1 min & 54.2 min & 5.1 GiB & 1,139\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion}
+\label{sec:discussion}
+\subsection{Implications for benchmark studies}
+The provenance record, comparisons of candidate edges, and AUC answer three different questions: whether held-out data entered graph construction, how the graph changed, and how predictions changed. Three practical consequences follow for KT benchmark studies. First, for the unseen-learner evaluation considered here, a learner-disjoint split is necessary but does not by itself describe what the graph constructor saw; the constructor input has to be stated separately. Second, in our runs small AUC differences coexisted with large changes in the candidate set, so a small difference in test AUC should not be offered as evidence that a construction step was clean. Third, the builder configuration deserves the same status as a model hyperparameter. On XES3G5M the choice of $q$ and $k$ changed the candidate set by more than an order of magnitude, and cycle removal deleted 37--47\% of the candidates on all three datasets. Results obtained with one configuration need not carry over to another.
+
+For reviewers of graph-based KT studies, the record suggests four questions. Which interactions did the constructor read? Which configuration produced the graph, and was it fixed before test results were examined? How many candidates were removed to obtain acyclicity? Are the graphs and their edge-level support available for inspection? Each question can be answered from information that the constructor already has when it runs.
+
+\subsection{Implications for toolkits and deployment}
+Our splits separate learners. Deployed tutoring systems usually face a temporal boundary instead: the graph is built from interactions up to some date and used for later learners or for later interactions of the same learners. The provenance record carries over with the split label replaced by a cutoff time, so that $s_H$ counts transitions recorded after the cutoff. This setting remains to be evaluated.
+
+For toolkit developers, the audit amounts to a small change in the counting loop of the constructor and a few additional columns in the edge export. A library that writes $s_{\rm tr}$ and $s_H$ next to each edge, together with the configuration and the deletion log, would let readers check the provenance of graph-based results. The existing audit pipeline completed in minutes on the reported datasets; the additional cost of logging provenance during construction was not measured.
+
+\subsection{What inferred graphs represent}
+The results also bear on how inferred graphs should be described. A graph from which roughly 40\% of the candidate transitions had to be deleted to obtain acyclicity is a summary of observed transitions under a particular rule. Calling its edges prerequisites requires validation against an independent source. Our comparison with the Junyi Academy expert annotation shows substantial overlap in the KCs covered (node Jaccard 0.632 when as many inferred edges as expert edges are kept; Supplementary Table~S16), but edge-level agreement depends on direction conventions that we have not rechecked, so we do not interpret it here.
+
+\section{Threats to validity}
+\label{sec:threats}
+\paragraph{Construct validity.} $R_E$ and $R_S$ describe retained edges. They do not record how held-out support moved the quantile threshold or which candidates it displaced, and $d_C$ records membership changes only. The pattern-overlap rate and $\pi_e$ were computed on exported transition and similarity edges, whereas the provenance ratios refer to transition edges. Directed transition edges were not validated as prerequisites.
+
+\paragraph{Internal validity.} The provenance ratios come from graphs reconstructed for one split. The earlier injection graphs were discarded, and the injection AUC values reported in the supplement cannot be attributed to test membership: adding test rows also changes the volume of the constructor input and the adjacency of events. The AUC comparison in RQ3 rests on one split and, for each setting, one training seed. The three splits reshuffle the same learners, so their test cohorts overlap. Where several KCs are attached to one question and the log holds one row per question--KC pair, consecutive rows of the same question create transitions between co-tagged KCs; \citeN{xiong2016deeper} observed related problems with multi-skill sequences in KT. Our records do not state whether the constructor counts such transitions, how it treats equal timestamps, or how it breaks ties at the caps. If within-question transitions are counted, part of the support on XES3G5M reflects co-tagging rather than temporal order. Displayed differences may deviate in the last digit from differences of the displayed, rounded values.
+
+\paragraph{Conclusion validity.} All AUC differences in this paper come from single training runs and are reported without significance tests or confidence intervals; seed-to-seed variation could not be quantified from the exported tables. Candidate counts and provenance ratios are free of training noise, since they follow from the constructor input and configuration; the injection ratios do depend on the sampled test rows, and we report one sampling seed per injection rate.
+
+\paragraph{External validity.} The audit was applied to one family of constructors, based on consecutive transitions with quantile and cap filters, and to three public datasets. AUC comparisons were made for GKT on XES3G5M; the five-model comparison used an earlier export, and AUC on ASSISTments 2012 and Junyi Academy is close to its ceiling. Graphs built from expert annotation or learned jointly with the KT model raise different provenance questions, which lie outside this study.
+
+\section{Conclusion}
+\label{sec:conclusion}
+Graph construction is a channel through which held-out interactions can enter a KT evaluation even when learners are split disjointly. Indicators computed after construction cannot distinguish runs that export the same graph from different inputs, and on three public benchmarks the pattern-overlap rate was saturated even for clean graphs. A provenance record written by the constructor removes this limitation: in our reconstruction, test interactions supported 99.2\% of the retained edges while contributing 2.7\% of their support. In a separate comparison, pooled construction changed the candidate set by up to 2,276 edges in runs where GKT test AUC differed by at most 0.0015 at training seed 42. We recommend that graph-based KT studies report the constructor input, the builder configuration, and edge-level provenance, using a record such as the one in Table~\ref{tab:record}.
+
+\section*{Acknowledgment}
+The public releases of the Junyi Academy, ASSISTments, and XES3G5M datasets and of the pyKT benchmark library made this study possible.
+
+\section*{Author contributions}
+\textbf{Tuan Dao Minh:} Conceptualization, Methodology, Software, Investigation,
+Data curation, Formal analysis, Visualization, Writing -- original draft.
+\textbf{Khanh-Trinh Nguyen:} Software, Investigation, Data curation, Formal analysis.
+\textbf{Duong Nguyen Tien:} Software, Investigation, Data curation, Formal analysis.
+\textbf{Quoc Khanh Ngo:} Writing -- review and editing, Validation.
+\textbf{Van-Hau Nguyen:} Supervision, Methodology, Writing -- review and editing.
+\textbf{Le Hoang Son:} Supervision, Methodology, Writing -- review and editing.
+
+\section*{Statements and Declarations}
+
+\subsection*{Ethical considerations}
+This study uses only publicly available, de-identified knowledge-tracing benchmark logs under the dataset-specific licenses and terms of use listed under Data availability. No human-subjects experiments were conducted, and no ethics approval was required. No claims about real-world learning outcomes are made.
+
+\subsection*{Consent to participate}
+Not applicable.
+
+\subsection*{Consent for publication}
+Not applicable.
+
+\subsection*{Declaration of conflicting interest}
+The authors declared no potential conflicts of interest with respect to the research, authorship, and/or publication of this article.
+
+\subsection*{Funding}
+The authors received no financial support for the research, authorship, and/or publication of this article.
+
+\subsection*{Data availability}
+All datasets analyzed in this study are publicly available. Raw interaction files are downloaded separately by reproducers under each dataset's license or terms of use. Derived tables are in the supplementary material. Tables~\ref{tab:data}, \ref{tab:census}, and~\ref{tab:posthoc} and the reconstructed injection graphs (Table~\ref{tab:injection}) were produced by the constructor and audit scripts from the processed logs. The AUC values in Tables~\ref{tab:auc} and~\ref{tab:fivemodel} come from logged training runs. The graphs of the earlier injection runs (Supplementary Tables~S1 and~S2) were not retained. Exact regeneration of the tables depends on the construction details marked as not confirmed in Table~\ref{tab:implstatus}. The code location is given under Code availability. Public dataset locations:
+\begin{itemize}
+  \item \textbf{Junyi Academy:} PSLC DataShop dataset~1198,\\
+  \url{https://pslcdatashop.web.cmu.edu/DatasetInfo?datasetId=1198},
+  accessed 2026-06-08, under PSLC DataShop terms of use.
+  \item \textbf{ASSISTments~2012:} 2012--13 school-year release,\\
+  \url{https://sites.google.com/site/assistmentsdata/datasets/2012-13-school-data-with-affect},
+  under the ASSISTments Data terms of use.
+  \item \textbf{XES3G5M:} NeurIPS~2023 Datasets and Benchmarks release
+  (\url{https://github.com/ai4ed/XES3G5M}; MIT License).
+\end{itemize}
+
+\subsection*{Code availability}
+The audit and construction code is available at \url{https://github.com/edu-risk-lab/leakage-controlled-kt-audit}. Knowledge-tracing training and evaluation use the open-source \texttt{pyKT} toolkit (\url{https://github.com/pykt-team/pykt-toolkit}; MIT License)~\cite{liu2022pykt}. The repository documents the pipeline used to construct the graphs and compute the tables, subject to the limits stated in Table~\ref{tab:implstatus} and Section~\ref{sec:threats}.
+
+\section*{Declaration of Generative AI Software Tools in the Writing Process}
+\emph{During the preparation of this work, the authors used ChatGPT and Cursor in the sections Abstract, Introduction, Related Work, Methods, Results, Discussion, Conclusion, and the supplementary material for manuscript restructuring, language refinement, and internal-consistency checking. After using these tools, the authors reviewed and edited the content as needed and take full responsibility for the content of the publication.}
+
+No generative AI tool was listed as an author. No generative AI tool was used to create or alter figures.
+
+\bibliographystyle{acmtrans}
+\bibliography{refs_JEDM}
+\end{document}

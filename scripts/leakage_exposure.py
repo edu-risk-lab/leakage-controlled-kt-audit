@@ -350,7 +350,7 @@ def replicate_check(observed: pd.DataFrame, ablation_path: Path = ABLATION) -> p
     graph mismatch. It does not yet rule out training noise: one observed pair
     cannot separate a real asymmetry from luck, and the train-only arms are not
     bit-identical either. Settle it by measuring the noise floor with the
-    replicate cell in docs/EAAI_PREREGISTRATION.md section 3.
+    replicate cell in paper/archive/EAAI_PREREGISTRATION.md section 3.
     """
     if not ablation_path.exists():
         return pd.DataFrame()

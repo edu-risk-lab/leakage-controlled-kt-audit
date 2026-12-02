@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\caption{Post-construction indicators for training-only graphs, all datasets (mean~$\pm$~std over three splits). $\mathrm{ECR}^{\mathrm{flag}}$: learner-overlap flag, zero whenever the splits are learner-disjoint. $p90(\pi_e)$: 90th percentile of the post-hoc held-out share $\pi_e$ over exported transition and similarity edges after cycle removal (1,516 to 1,526 edges on XES3G5M). $>50\%$: share of the same edges with $\pi_e>0.5$. LTES: share of edge evidence from the late part of each learner's training sequence (70\% chronological cutoff); it describes timing within the training data. $|\rho|$: absolute correlation between edge weights and held-out outcome summaries. $\mathrm{ECR}^{\mathrm{overlap}}$: pattern-overlap rate. Synthetic C2/C5 have no per-edge share export (---).}
+\label{tab:leakage-metrics}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{\linewidth}{@{} >{\RaggedRight\arraybackslash}p{0.16\linewidth} *{6}{>{\centering\arraybackslash}X} @{}}
+\toprule
+& Pass/fail & \multicolumn{3}{c}{Post-hoc diagnostics} & Assoc. & Overlap \\
+\cmidrule(lr){2-2}\cmidrule(lr){3-5}\cmidrule(lr){6-6}\cmidrule(lr){7-7}
+Dataset & \textsc{ECR}\textsubscript{flag} & $p90(\pi_e)$ & $>50\%$ & LTES & $|\rho|$ & \textsc{ECR}\textsubscript{overlap} \\
+\midrule
+ASSISTments 2012 & $0.000 \pm 0.000$ & $0.334 \pm 0.009$ & $0.000 \pm 0.000$ & $0.201 \pm 0.001$ & $0.109 \pm 0.006$ & $1.000 \pm 0.000$ \\
+Junyi Academy & $0.000 \pm 0.000$ & $0.355 \pm 0.009$ & $0.005 \pm 0.001$ & $0.176 \pm 0.001$ & $0.224 \pm 0.001$ & $1.000 \pm 0.000$ \\
+Synthetic C2 & $0.000 \pm 0.000$ & --- & --- & $0.733 \pm 0.000$ & $0.000 \pm 0.000$ & $1.000 \pm 0.000$ \\
+Synthetic C5 & $0.000 \pm 0.000$ & --- & --- & $0.133 \pm 0.000$ & $0.000 \pm 0.000$ & $1.000 \pm 0.000$ \\
+XES3G5M & $0.000 \pm 0.000$ & $0.339 \pm 0.001$ & $0.079 \pm 0.001$ & $0.756 \pm 0.001$ & $0.088 \pm 0.010$ & $0.988 \pm 0.001$ \\
+\bottomrule
+\end{tabularx}
+\end{table}

@@ -1,0 +1,17 @@
+\begin{table}[ht]
+\centering
+\caption{GKT test AUC on XES3G5M fold~0 with training-only and pooled graphs (training seed 42; at most 10 epochs, batch size 4). $\Delta$AUC is pooled minus training-only. Each setting was trained once.}
+\label{tab:auc}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{} >{\RaggedRight\arraybackslash}X c c c c @{}}
+\toprule
+Setting & $d_C$ (fold 0) & Training-only AUC & Pooled AUC & $\Delta$AUC \\
+\midrule
+Default & 103 & 0.8336 & 0.8342 & $+0.0006$ \\
+Open $q$ & 136 & 0.8411 & 0.8396 & $-0.0015$ \\
+$k=20$ & 634 & 0.8515 & 0.8510 & $-0.0005$ \\
+No $k$ cap & 2,276 & 0.8524 & 0.8520 & $-0.0004$ \\
+\bottomrule
+\end{tabularx}
+\end{table}

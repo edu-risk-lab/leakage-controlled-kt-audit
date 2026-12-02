@@ -1,0 +1,17 @@
+% Values copied from leakage_metrics.tex (29/11/2026 build): mean +/- std over three splits,
+% training-only graphs, exported transition and similarity edges after cycle removal.
+\begin{table}[ht]
+\centering
+\caption{Post-construction indicators for training-only graphs (mean $\pm$ standard deviation over three splits). The learner-overlap flag is zero for every split. Pattern overlap and $\pi_e$ refer to exported transition and similarity edges after cycle removal; on XES3G5M these number 1,516 to 1,526 across splits. $|\rho|$ is the absolute Pearson correlation between edge weights and aligned held-out outcome summaries.}
+\label{tab:posthoc}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Dataset & Pattern overlap & 90th pct.\ of $\pi_e$ & Share with $\pi_e>0.5$ & LTES & $|\rho|$\\\midrule
+XES3G5M & $0.988\pm0.001$ & $0.339\pm0.001$ & $0.079\pm0.001$ & $0.756\pm0.001$ & $0.088\pm0.010$\\
+ASSISTments 2012 & $1.000\pm0.000$ & $0.334\pm0.009$ & $0.000\pm0.000$ & $0.201\pm0.001$ & $0.109\pm0.006$\\
+Junyi Academy & $1.000\pm0.000$ & $0.355\pm0.009$ & $0.005\pm0.001$ & $0.176\pm0.001$ & $0.224\pm0.001$\\
+\bottomrule
+\end{tabular}
+\end{table}
