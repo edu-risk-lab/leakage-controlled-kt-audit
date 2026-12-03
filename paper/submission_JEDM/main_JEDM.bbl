@@ -1,216 +1,145 @@
 \begin{thebibliography}{}
 
-\bibitem[\protect\citeauthoryear{Annabi and Nguyen}{Annabi and
-  Nguyen}{2023}]{annabi2023prereq}
+\bibitem[\protect\citeauthoryear{Annabi and Nguyen}{Annabi and Nguyen}{2023}]{annabi2023prereq}
 {\sc Annabi, L.} {\sc and} {\sc Nguyen, S.~M.} 2023.
 \newblock Prerequisite structure discovery in intelligent tutoring systems.
-\newblock In {\em IEEE International Conference on Development and Learning
-  (ICDL)}. 176--181.
+\newblock In {\em IEEE International Conference on Development and Learning (ICDL)}. 176--181.
 
-\bibitem[\protect\citeauthoryear{Badran and Preisach}{Badran and
-  Preisach}{2024}]{badran2024labelleakage}
-{\sc Badran, Y.} {\sc and} {\sc Preisach, C.} 2024.
+\bibitem[\protect\citeauthoryear{Badran and Preisach}{Badran and Preisach}{2025}]{badran2025labelleakage}
+{\sc Badran, Y.} {\sc and} {\sc Preisach, C.} 2025.
 \newblock Addressing label leakage in knowledge tracing models.
-\newblock {\em arXiv preprint arXiv:2403.15304\/}.
+\newblock In {\em Proceedings of the 17th International Conference on Computer Supported Education (CSEDU), Volume 2}. SCITEPRESS, 85--95.
 
-\bibitem[\protect\citeauthoryear{Bai, Liu, Guo, Hou, and Xiao}{Bai
-  et~al\mbox{.}}{2025}]{bai2025survey}
-{\sc Bai, Y.}, {\sc Liu, Z.}, {\sc Guo, T.}, {\sc Hou, M.}, {\sc and} {\sc
-  Xiao, K.} 2025.
+\bibitem[\protect\citeauthoryear{Bai, Liu, Guo, Hou, and Xiao}{Bai et~al\mbox{.}}{2025}]{bai2025survey}
+{\sc Bai, Y.}, {\sc Liu, Z.}, {\sc Guo, T.}, {\sc Hou, M.}, {\sc and} {\sc Xiao, K.} 2025.
 \newblock Prerequisite relation learning: A survey and outlook.
 \newblock {\em ACM Computing Surveys\/}~{\em 57,\/}~9, 1--36.
 
-\bibitem[\protect\citeauthoryear{Chang, Hsu, and Chen}{Chang
-  et~al\mbox{.}}{2015}]{chang2015junyi}
+\bibitem[\protect\citeauthoryear{Chang, Hsu, and Chen}{Chang et~al\mbox{.}}{2015}]{chang2015junyi}
 {\sc Chang, H.-S.}, {\sc Hsu, H.-J.}, {\sc and} {\sc Chen, K.-T.} 2015.
 \newblock Modeling exercise relationships in e-learning: A unified approach.
-\newblock In {\em Proceedings of the 8th International Conference on
-  Educational Data Mining (EDM)}. 532--535.
+\newblock In {\em Proceedings of the 8th International Conference on Educational Data Mining (EDM)}. 532--535.
 
-\bibitem[\protect\citeauthoryear{Cheng, Peng, Wang, Ye, Sun, and Du}{Cheng
-  et~al\mbox{.}}{2024}]{dygkt2024}
-{\sc Cheng, K.}, {\sc Peng, L.}, {\sc Wang, P.}, {\sc Ye, J.}, {\sc Sun, L.},
-  {\sc and} {\sc Du, B.} 2024.
+\bibitem[\protect\citeauthoryear{Cheng, Peng, Wang, Ye, Sun, and Du}{Cheng et~al\mbox{.}}{2024}]{dygkt2024}
+{\sc Cheng, K.}, {\sc Peng, L.}, {\sc Wang, P.}, {\sc Ye, J.}, {\sc Sun, L.}, {\sc and} {\sc Du, B.} 2024.
 \newblock {DyGKT}: Dynamic graph learning for knowledge tracing.
-\newblock In {\em Proceedings of the 30th ACM SIGKDD Conference on Knowledge
-  Discovery and Data Mining (KDD)}. 409--420.
+\newblock In {\em Proceedings of the 30th ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)}. 409--420.
 
-\bibitem[\protect\citeauthoryear{Corbett and Anderson}{Corbett and
-  Anderson}{1995}]{corbett1995bkt}
+\bibitem[\protect\citeauthoryear{Corbett and Anderson}{Corbett and Anderson}{1995}]{corbett1995bkt}
 {\sc Corbett, A.~T.} {\sc and} {\sc Anderson, J.~R.} 1995.
 \newblock Knowledge tracing: Modeling the acquisition of procedural knowledge.
-\newblock {\em User Modeling and User-Adapted Interaction\/}~{\em 4,\/}~4,
-  253--278.
+\newblock {\em User Modeling and User-Adapted Interaction\/}~{\em 4,\/}~4, 253--278.
 
-\bibitem[\protect\citeauthoryear{Cui, Yao, Zhang, Ma, Ma, Ren, Zhang, and
-  Ko}{Cui et~al\mbox{.}}{2024}]{dgekt2024}
-{\sc Cui, C.}, {\sc Yao, Y.}, {\sc Zhang, C.}, {\sc Ma, H.}, {\sc Ma, Y.}, {\sc
-  Ren, Z.}, {\sc Zhang, C.}, {\sc and} {\sc Ko, J.} 2024.
+\bibitem[\protect\citeauthoryear{Cui, Yao, Zhang, Ma, Ma, Ren, Zhang, and Ko}{Cui et~al\mbox{.}}{2024}]{dgekt2024}
+{\sc Cui, C.}, {\sc Yao, Y.}, {\sc Zhang, C.}, {\sc Ma, H.}, {\sc Ma, Y.}, {\sc Ren, Z.}, {\sc Zhang, C.}, {\sc and} {\sc Ko, J.} 2024.
 \newblock {DGEKT}: A dual graph ensemble learning method for knowledge tracing.
 \newblock {\em ACM Transactions on Information Systems\/}~{\em 42,\/}~3, 1--24.
 
-\bibitem[\protect\citeauthoryear{Gebru, Morgenstern, Vecchione,
-  Wortman~Vaughan, Wallach, Daum{\'e}~III, and Crawford}{Gebru
-  et~al\mbox{.}}{2021}]{gebru2021datasheets}
-{\sc Gebru, T.}, {\sc Morgenstern, J.}, {\sc Vecchione, B.}, {\sc
-  Wortman~Vaughan, J.}, {\sc Wallach, H.}, {\sc Daum{\'e}~III, H.}, {\sc and}
-  {\sc Crawford, K.} 2021.
+\bibitem[\protect\citeauthoryear{Gebru, Morgenstern, Vecchione, Wortman~Vaughan, Wallach, Daum{\'e}~III, and Crawford}{Gebru et~al\mbox{.}}{2021}]{gebru2021datasheets}
+{\sc Gebru, T.}, {\sc Morgenstern, J.}, {\sc Vecchione, B.}, {\sc Wortman~Vaughan, J.}, {\sc Wallach, H.}, {\sc Daum{\'e}~III, H.}, {\sc and} {\sc Crawford, K.} 2021.
 \newblock Datasheets for datasets.
 \newblock {\em Communications of the ACM\/}~{\em 64,\/}~12, 86--92.
 
-\bibitem[\protect\citeauthoryear{Gervet, Koedinger, Schneider, and
-  Mitchell}{Gervet et~al\mbox{.}}{2020}]{gervet2020when}
-{\sc Gervet, T.}, {\sc Koedinger, K.}, {\sc Schneider, J.}, {\sc and} {\sc
-  Mitchell, T.} 2020.
+\bibitem[\protect\citeauthoryear{Gervet, Koedinger, Schneider, and Mitchell}{Gervet et~al\mbox{.}}{2020}]{gervet2020when}
+{\sc Gervet, T.}, {\sc Koedinger, K.}, {\sc Schneider, J.}, {\sc and} {\sc Mitchell, T.} 2020.
 \newblock When is deep learning the best approach to knowledge tracing?
 \newblock {\em Journal of Educational Data Mining\/}~{\em 12,\/}~3, 31--54.
 
-\bibitem[\protect\citeauthoryear{Ghosh, Heffernan, and Lan}{Ghosh
-  et~al\mbox{.}}{2020}]{ghosh2020akt}
+\bibitem[\protect\citeauthoryear{Ghosh, Heffernan, and Lan}{Ghosh et~al\mbox{.}}{2020}]{ghosh2020akt}
 {\sc Ghosh, A.}, {\sc Heffernan, N.~T.}, {\sc and} {\sc Lan, A.~S.} 2020.
 \newblock Context-aware attentive knowledge tracing.
-\newblock In {\em Proceedings of the 26th ACM SIGKDD Conference on Knowledge
-  Discovery and Data Mining (KDD)}. 2330--2339.
+\newblock In {\em Proceedings of the 26th ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)}. 2330--2339.
 
-\bibitem[\protect\citeauthoryear{Heffernan and Heffernan}{Heffernan and
-  Heffernan}{2014}]{heffernan2006assist}
+\bibitem[\protect\citeauthoryear{Heffernan and Heffernan}{Heffernan and Heffernan}{2014}]{heffernan2006assist}
 {\sc Heffernan, N.~T.} {\sc and} {\sc Heffernan, C.~L.} 2014.
-\newblock The {ASSISTments} ecosystem: Building a platform that brings
-  scientists and teachers together for minimally invasive research on human
-  learning and teaching.
-\newblock {\em International Journal of Artificial Intelligence in
-  Education\/}~{\em 24,\/}~4, 470--497.
+\newblock The {ASSISTments} ecosystem: Building a platform that brings scientists and teachers together for minimally invasive research on human learning and teaching.
+\newblock {\em International Journal of Artificial Intelligence in Education\/}~{\em 24,\/}~4, 470--497.
 
 \bibitem[\protect\citeauthoryear{Johnson}{Johnson}{1975}]{johnson1975finding}
 {\sc Johnson, D.~B.} 1975.
 \newblock Finding all the elementary circuits of a directed graph.
 \newblock {\em SIAM Journal on Computing\/}~{\em 4,\/}~1, 77--84.
 
-\bibitem[\protect\citeauthoryear{{Junyi Academy}}{{Junyi
-  Academy}}{2015}]{junyi_dataset}
+\bibitem[\protect\citeauthoryear{{Junyi Academy}}{{Junyi Academy}}{2015}]{junyi_dataset}
 {\sc {Junyi Academy}}. 2015.
 \newblock Junyi academy online learning activity dataset.
 \newblock PSLC DataShop.
 \newblock Accessed 2026-06-08.
 
-\bibitem[\protect\citeauthoryear{Kapoor, Cantrell, Peng, Pham, Bail, Gundersen,
-  Hofman, et~al\mbox{.}}{Kapoor et~al\mbox{.}}{2024}]{kapoor2024reforms}
-{\sc Kapoor, S.}, {\sc Cantrell, E.~M.}, {\sc Peng, K.}, {\sc Pham, T.~H.},
-  {\sc Bail, C.~A.}, {\sc Gundersen, O.~E.}, {\sc Hofman, J.~M.}, {\sc
-  et~al\mbox{.}} 2024.
-\newblock {REFORMS}: Consensus-based recommendations for machine-learning-based
-  science.
+\bibitem[\protect\citeauthoryear{Kapoor, Cantrell, Peng, Pham, Bail, Gundersen, Hofman, et~al\mbox{.}}{Kapoor et~al\mbox{.}}{2024}]{kapoor2024reforms}
+{\sc Kapoor, S.}, {\sc Cantrell, E.~M.}, {\sc Peng, K.}, {\sc Pham, T.~H.}, {\sc Bail, C.~A.}, {\sc Gundersen, O.~E.}, {\sc Hofman, J.~M.}, {\sc et~al\mbox{.}} 2024.
+\newblock {REFORMS}: Consensus-based recommendations for machine-learning-based science.
 \newblock {\em Science Advances\/}~{\em 10,\/}~18, eadk3452.
 
-\bibitem[\protect\citeauthoryear{Kapoor and Narayanan}{Kapoor and
-  Narayanan}{2023}]{kapoor2023leakage}
+\bibitem[\protect\citeauthoryear{Kapoor and Narayanan}{Kapoor and Narayanan}{2023}]{kapoor2023leakage}
 {\sc Kapoor, S.} {\sc and} {\sc Narayanan, A.} 2023.
-\newblock Leakage and the reproducibility crisis in machine-learning-based
-  science.
+\newblock Leakage and the reproducibility crisis in machine-learning-based science.
 \newblock {\em Patterns\/}~{\em 4,\/}~9.
 
-\bibitem[\protect\citeauthoryear{Kaufman, Rosset, Perlich, and
-  Stitelman}{Kaufman et~al\mbox{.}}{2012}]{kaufman2012leakage}
-{\sc Kaufman, S.}, {\sc Rosset, S.}, {\sc Perlich, C.}, {\sc and} {\sc
-  Stitelman, O.} 2012.
+\bibitem[\protect\citeauthoryear{Kaufman, Rosset, Perlich, and Stitelman}{Kaufman et~al\mbox{.}}{2012}]{kaufman2012leakage}
+{\sc Kaufman, S.}, {\sc Rosset, S.}, {\sc Perlich, C.}, {\sc and} {\sc Stitelman, O.} 2012.
 \newblock Leakage in data mining: Formulation, detection, and avoidance.
-\newblock {\em ACM Transactions on Knowledge Discovery from Data\/}~{\em
-  6,\/}~4, 1--21.
+\newblock {\em ACM Transactions on Knowledge Discovery from Data\/}~{\em 6,\/}~4, 1--21.
 
-\bibitem[\protect\citeauthoryear{Liu, Liu, Chen, Huang, and Luo}{Liu
-  et~al\mbox{.}}{2023}]{liu2023simplekt}
-{\sc Liu, Z.}, {\sc Liu, Q.}, {\sc Chen, J.}, {\sc Huang, S.}, {\sc and} {\sc
-  Luo, W.} 2023.
-\newblock {simpleKT}: A simple but tough-to-beat baseline for knowledge
-  tracing.
+\bibitem[\protect\citeauthoryear{Liu, Liu, Chen, Huang, and Luo}{Liu et~al\mbox{.}}{2023}]{liu2023simplekt}
+{\sc Liu, Z.}, {\sc Liu, Q.}, {\sc Chen, J.}, {\sc Huang, S.}, {\sc and} {\sc Luo, W.} 2023.
+\newblock {simpleKT}: A simple but tough-to-beat baseline for knowledge tracing.
 \newblock In {\em International Conference on Learning Representations (ICLR)}.
 
-\bibitem[\protect\citeauthoryear{Liu, Liu, Chen, Huang, Tang, and Luo}{Liu
-  et~al\mbox{.}}{2022}]{liu2022pykt}
-{\sc Liu, Z.}, {\sc Liu, Q.}, {\sc Chen, J.}, {\sc Huang, S.}, {\sc Tang, J.},
-  {\sc and} {\sc Luo, W.} 2022.
-\newblock {pyKT}: A {Python} library to benchmark deep learning based knowledge
-  tracing models.
-\newblock In {\em Advances in Neural Information Processing Systems (NeurIPS)}.
-  Vol.~35. 18542--18555.
+\bibitem[\protect\citeauthoryear{Liu, Liu, Chen, Huang, Tang, and Luo}{Liu et~al\mbox{.}}{2022}]{liu2022pykt}
+{\sc Liu, Z.}, {\sc Liu, Q.}, {\sc Chen, J.}, {\sc Huang, S.}, {\sc Tang, J.}, {\sc and} {\sc Luo, W.} 2022.
+\newblock {pyKT}: A {Python} library to benchmark deep learning based knowledge tracing models.
+\newblock In {\em Advances in Neural Information Processing Systems (NeurIPS)}. Vol.~35. 18542--18555.
 
-\bibitem[\protect\citeauthoryear{Liu, Liu, Guo, Chen, Huang, Zhao, Tang, Luo,
-  and Weng}{Liu et~al\mbox{.}}{2023}]{xes3g5m2023}
-{\sc Liu, Z.}, {\sc Liu, Q.}, {\sc Guo, T.}, {\sc Chen, J.}, {\sc Huang, S.},
-  {\sc Zhao, X.}, {\sc Tang, J.}, {\sc Luo, W.}, {\sc and} {\sc Weng, J.} 2023.
-\newblock {XES3G5M}: A knowledge tracing benchmark dataset with auxiliary
-  information.
-\newblock In {\em Advances in Neural Information Processing Systems (NeurIPS)
-  Datasets and Benchmarks Track}. Vol.~36. 32958--32970.
+\bibitem[\protect\citeauthoryear{Liu, Liu, Guo, Chen, Huang, Zhao, Tang, Luo, and Weng}{Liu et~al\mbox{.}}{2023}]{xes3g5m2023}
+{\sc Liu, Z.}, {\sc Liu, Q.}, {\sc Guo, T.}, {\sc Chen, J.}, {\sc Huang, S.}, {\sc Zhao, X.}, {\sc Tang, J.}, {\sc Luo, W.}, {\sc and} {\sc Weng, J.} 2023.
+\newblock {XES3G5M}: A knowledge tracing benchmark dataset with auxiliary information.
+\newblock In {\em Advances in Neural Information Processing Systems (NeurIPS) Datasets and Benchmarks Track}. Vol.~36. 32958--32970.
 
-\bibitem[\protect\citeauthoryear{Nakagawa, Iwasawa, and Matsuo}{Nakagawa
-  et~al\mbox{.}}{2019}]{nakagawa2019gkt}
+\bibitem[\protect\citeauthoryear{Nakagawa, Iwasawa, and Matsuo}{Nakagawa et~al\mbox{.}}{2019}]{nakagawa2019gkt}
 {\sc Nakagawa, H.}, {\sc Iwasawa, Y.}, {\sc and} {\sc Matsuo, Y.} 2019.
-\newblock Graph-based knowledge tracing: Modeling student proficiency using
-  graph neural network.
-\newblock In {\em IEEE/WIC/ACM International Conference on Web Intelligence
-  (WI)}. 156--163.
+\newblock Graph-based knowledge tracing: Modeling student proficiency using graph neural network.
+\newblock In {\em IEEE/WIC/ACM International Conference on Web Intelligence (WI)}. 156--163.
 
-\bibitem[\protect\citeauthoryear{Pan, Li, Li, and Tang}{Pan
-  et~al\mbox{.}}{2017}]{lin2016moocprereq}
+\bibitem[\protect\citeauthoryear{Pan, Li, Li, and Tang}{Pan et~al\mbox{.}}{2017}]{lin2016moocprereq}
 {\sc Pan, L.}, {\sc Li, C.}, {\sc Li, J.}, {\sc and} {\sc Tang, J.} 2017.
 \newblock Prerequisite relation learning for concepts in {MOOCs}.
-\newblock In {\em Proceedings of the 55th Annual Meeting of the Association for
-  Computational Linguistics (ACL)}. 1447--1456.
+\newblock In {\em Proceedings of the 55th Annual Meeting of the Association for Computational Linguistics (ACL)}. 1447--1456.
 
 \bibitem[\protect\citeauthoryear{Pel{\'a}nek}{Pel{\'a}nek}{2015}]{pelanek2015metrics}
 {\sc Pel{\'a}nek, R.} 2015.
 \newblock Metrics for evaluation of student models.
 \newblock {\em Journal of Educational Data Mining\/}~{\em 7,\/}~2, 1--19.
 
-\bibitem[\protect\citeauthoryear{Piech, Bassen, Huang, Ganguli, Sahami, Guibas,
-  and Sohl-Dickstein}{Piech et~al\mbox{.}}{2015}]{piech2015dkt}
-{\sc Piech, C.}, {\sc Bassen, J.}, {\sc Huang, J.}, {\sc Ganguli, S.}, {\sc
-  Sahami, M.}, {\sc Guibas, L.~J.}, {\sc and} {\sc Sohl-Dickstein, J.} 2015.
+\bibitem[\protect\citeauthoryear{Piech, Bassen, Huang, Ganguli, Sahami, Guibas, and Sohl-Dickstein}{Piech et~al\mbox{.}}{2015}]{piech2015dkt}
+{\sc Piech, C.}, {\sc Bassen, J.}, {\sc Huang, J.}, {\sc Ganguli, S.}, {\sc Sahami, M.}, {\sc Guibas, L.~J.}, {\sc and} {\sc Sohl-Dickstein, J.} 2015.
 \newblock Deep knowledge tracing.
-\newblock In {\em Advances in Neural Information Processing Systems (NeurIPS)}.
-  505--513.
+\newblock In {\em Advances in Neural Information Processing Systems (NeurIPS)}. 505--513.
 
-\bibitem[\protect\citeauthoryear{Tong, Liu, Huang, Huang, Chen, Liu, Ma, and
-  Wang}{Tong et~al\mbox{.}}{2020}]{tong2020skt}
-{\sc Tong, S.}, {\sc Liu, Q.}, {\sc Huang, W.}, {\sc Huang, Z.}, {\sc Chen,
-  E.}, {\sc Liu, C.}, {\sc Ma, H.}, {\sc and} {\sc Wang, S.} 2020.
+\bibitem[\protect\citeauthoryear{Tong, Liu, Huang, Huang, Chen, Liu, Ma, and Wang}{Tong et~al\mbox{.}}{2020}]{tong2020skt}
+{\sc Tong, S.}, {\sc Liu, Q.}, {\sc Huang, W.}, {\sc Huang, Z.}, {\sc Chen, E.}, {\sc Liu, C.}, {\sc Ma, H.}, {\sc and} {\sc Wang, S.} 2020.
 \newblock Structure-based knowledge tracing: An influence propagation view.
-\newblock In {\em IEEE International Conference on Data Mining (ICDM)}.
-  541--550.
+\newblock In {\em IEEE International Conference on Data Mining (ICDM)}. 541--550.
 
-\bibitem[\protect\citeauthoryear{Xiong, Zhao, Van~Inwegen, and Beck}{Xiong
-  et~al\mbox{.}}{2016}]{xiong2016deeper}
-{\sc Xiong, X.}, {\sc Zhao, S.}, {\sc Van~Inwegen, E.}, {\sc and} {\sc Beck,
-  J.} 2016.
+\bibitem[\protect\citeauthoryear{Xiong, Zhao, Van~Inwegen, and Beck}{Xiong et~al\mbox{.}}{2016}]{xiong2016deeper}
+{\sc Xiong, X.}, {\sc Zhao, S.}, {\sc Van~Inwegen, E.}, {\sc and} {\sc Beck, J.} 2016.
 \newblock Going deeper with deep knowledge tracing.
-\newblock In {\em Proceedings of the 9th International Conference on
-  Educational Data Mining (EDM)}. International Educational Data Mining
-  Society, 545--550.
+\newblock In {\em Proceedings of the 9th International Conference on Educational Data Mining (EDM)}. International Educational Data Mining Society, 545--550.
 
-\bibitem[\protect\citeauthoryear{Xu, Kujala, Mets{\"a}muuronen, and Laakso}{Xu
-  et~al\mbox{.}}{2026}]{xu2026gbktsurvey}
-{\sc Xu, M.}, {\sc Kujala, J.}, {\sc Mets{\"a}muuronen, J.}, {\sc and} {\sc
-  Laakso, M.-J.} 2026.
-\newblock A survey of graph-based knowledge tracing from structural and
-  propagation perspectives: Models, applications, and future directions.
+\bibitem[\protect\citeauthoryear{Xu, Kujala, Mets{\"a}muuronen, and Laakso}{Xu et~al\mbox{.}}{2026}]{xu2026gbktsurvey}
+{\sc Xu, M.}, {\sc Kujala, J.}, {\sc Mets{\"a}muuronen, J.}, {\sc and} {\sc Laakso, M.-J.} 2026.
+\newblock A survey of graph-based knowledge tracing from structural and propagation perspectives: Models, applications, and future directions.
 \newblock {\em Journal of Educational Data Mining\/}.
 \newblock Accessed 2026-09-14.
 
-\bibitem[\protect\citeauthoryear{Yang, Shen, Qu, Liu, Wang, Zhu, Zhang, and
-  Yu}{Yang et~al\mbox{.}}{2021}]{yang2021gikt}
-{\sc Yang, Y.}, {\sc Shen, J.}, {\sc Qu, Y.}, {\sc Liu, Y.}, {\sc Wang, K.},
-  {\sc Zhu, Y.}, {\sc Zhang, W.}, {\sc and} {\sc Yu, Y.} 2021.
+\bibitem[\protect\citeauthoryear{Yang, Shen, Qu, Liu, Wang, Zhu, Zhang, and Yu}{Yang et~al\mbox{.}}{2021}]{yang2021gikt}
+{\sc Yang, Y.}, {\sc Shen, J.}, {\sc Qu, Y.}, {\sc Liu, Y.}, {\sc Wang, K.}, {\sc Zhu, Y.}, {\sc Zhang, W.}, {\sc and} {\sc Yu, Y.} 2021.
 \newblock {GIKT}: A graph-based interaction model for knowledge tracing.
-\newblock In {\em Machine Learning and Knowledge Discovery in Databases
-  (ECML-PKDD 2020)}. LNCS, vol. 12457. 299--315.
+\newblock In {\em Machine Learning and Knowledge Discovery in Databases (ECML-PKDD 2020)}. LNCS, vol. 12457. 299--315.
 
-\bibitem[\protect\citeauthoryear{Zhou, Bamler, Wu, and Tejero-Cantero}{Zhou
-  et~al\mbox{.}}{2024}]{zhou2024psikt}
-{\sc Zhou, H.}, {\sc Bamler, R.}, {\sc Wu, C.~M.}, {\sc and} {\sc
-  Tejero-Cantero, {\'A}.} 2024.
-\newblock Predictive, scalable and interpretable knowledge tracing on
-  structured domains.
+\bibitem[\protect\citeauthoryear{Zhou, Bamler, Wu, and Tejero-Cantero}{Zhou et~al\mbox{.}}{2024}]{zhou2024psikt}
+{\sc Zhou, H.}, {\sc Bamler, R.}, {\sc Wu, C.~M.}, {\sc and} {\sc Tejero-Cantero, {\'A}.} 2024.
+\newblock Predictive, scalable and interpretable knowledge tracing on structured domains.
 \newblock In {\em International Conference on Learning Representations (ICLR)}.
 
 \end{thebibliography}
